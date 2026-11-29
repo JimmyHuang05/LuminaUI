@@ -50,7 +50,7 @@
   const modelsButton=document.createElement('button');modelsButton.className='rail-button';modelsButton.dataset.tooltip='模型库';modelsButton.setAttribute('aria-label','模型库');modelsButton.setAttribute('aria-expanded','false');modelsButton.innerHTML=icon('models');document.getElementById('assets-slot').append(modelsButton);
   const modelsPanel=document.createElement('aside');modelsPanel.id='models-drawer';modelsPanel.inert=true;modelsPanel.setAttribute('aria-label','模型库');
   modelsPanel.innerHTML='<div class="models-heading"><b>模型库</b><button type="button" aria-label="刷新模型库">'+icon('refresh')+'</button></div><div class="asset-search">'+icon('search')+'<input aria-label="搜索模型" placeholder="搜索模型…"></div><div class="models-list"></div>';
-  document.body.append(modelsPanel);const modelsList=modelsPanel.querySelector('.models-list'),modelSearch=modelsPanel.querySelector('input');let modelGroups=[];const expandedModels=new Set();
+  document.body.append(modelsPanel);const modelsList=modelsPanel.querySelector('.models-list'),modelSearch=modelsPanel.querySelector('input');let modelPackages=[], modelGroups=[];const expandedModels=new Set();
   let modelMenu;
   function closeModelMenu(){modelMenu?.remove();modelMenu=null;}
   function openModelMenu(event,group,file){
@@ -74,7 +74,12 @@
   }
   function modelName(file){return file.label||file.name.replace(/\.(safetensors|gguf|pth|pt|bin|ckpt|onnx)$/i,'');}
   function renderModels(){
-    const query=modelSearch.value.trim().toLowerCase();modelsList.replaceChildren();let total=0;
+    const query=modelSearch.value.trim().toLowerCase();modelsList.replaceChildren();
+    window.renderModelPackages(modelsList,modelPackages,modelGroups.flatMap(group=>group.files),query,async id=>{
+      await api('/api/models/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:id})});
+      await loadModels();
+    });
+    let total=modelsList.childElementCount;
 
     for(const group of modelGroups){
       if(!group.files.length)continue;
@@ -87,7 +92,7 @@
     }
     if(!total){const empty=document.createElement('p');empty.className='help';empty.textContent=query?'没有匹配的模型':'暂未找到已安装的模型';modelsList.append(empty);}
   }
-  async function loadModels(){if(!modelGroups.length)modelsList.textContent='正在读取模型清单…';try{const data=await api('/api/models');modelGroups=data.groups;renderModels();}catch(error){modelsList.textContent=error.message;}}
+  async function loadModels(){if(!modelGroups.length)modelsList.textContent='正在读取模型清单…';try{const data=await api('/api/models');modelPackages=data.packages||[];modelGroups=data.groups;renderModels();}catch(error){modelsList.textContent=error.message;}}
   window.addEventListener('lora-library-updated',()=>{if(document.body.classList.contains('models-open'))loadModels();});
   setInterval(()=>{if(document.body.classList.contains('models-open')&&modelGroups.some(g=>g.files.some(f=>f.download?.status==='downloading')))loadModels();},2000);
   function switchDrawer(){document.body.classList.add('drawer-switching');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('drawer-switching')));}

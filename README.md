@@ -27,9 +27,9 @@ Generate images on your NVIDIA GPU. On first launch, LuminaUI prepares its own P
 
 ## 可选模型 / Optional models
 
-首次启动自动准备 Qwen-Image-2.1。需要其他模型时，将以下权重放入安装目录的 `ComfyUI/models` 对应子目录，再在工作台选择模型。Krea2 可任选一个主模型，两款共用编码器和 VAE。Moody Moss Mix V6 支持纯文本生图。
+首次启动自动准备 Qwen-Image-2.1。在模型库找到需要的模型并点击「一键下载」，软件会将缺少的组件下载到对应目录。显示「已安装」后即可在工作台选用。Krea2 可任选一个主模型，两款共用编码器和 VAE。Moody Moss Mix V6 支持纯文本生图。
 
-First launch prepares Qwen-Image-2.1. To use an optional model, install its weights in the subdirectories below and select it in the workbench. Either Krea2 checkpoint uses the same encoder and VAE. Moody Moss Mix V6 supports text-to-image.
+First launch prepares Qwen-Image-2.1. Open the model library and click the download button next to an optional model. Once all components are installed, select it in the workbench. Either Krea2 checkpoint uses the same encoder and VAE. Moody Moss Mix V6 supports text-to-image.
 
 | 模型 / Model | `diffusion_models/` | `text_encoders/` | `vae/` |
 | --- | --- | --- | --- |

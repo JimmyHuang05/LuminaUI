@@ -1,6 +1,6 @@
 (() => {
   const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-  let token='',settings,assistant,models=[],noticeTimer,editingModel,dirty=new Set();
+  let token='',settings,assistant,packages=[],models=[],noticeTimer,editingModel,dirty=new Set();
   const titles={models:['生图模型','管理模型、编码器、LoRA 与放大组件。'],workflows:['工作流','管理已接入的创作流程。'],pe:['PE 模型','管理云端连接与本地模型。'],runtime:['文件与存储','为模型、作品与应用数据选择保存位置。']};
   if(window.luminaDesktop?.getClosePreferences){
     titles.desktop=['窗口行为','设置关闭主窗口后的行为。'];
@@ -34,6 +34,9 @@
     const rows=models.filter(m=>(!category||category===m.category)&&(!query||(m.name+' '+(m.label||'')).toLowerCase().includes(query))&&(!state||(state==='installed')===!!m.installed));
     $('model-count').textContent=`${rows.length} 个模型与组件 · 本机已安装 ${models.filter(m=>m.installed).length} 个`;
     $('model-list').replaceChildren();
+    if(!category&&!state)window.renderModelPackages($('model-list'),packages,models,query,async id=>{
+      await api('/api/models/download',{package:id});await loadModels();
+    });
     for(const m of rows){const row=el('div',undefined,'model-row'),identity=el('div');identity.append(el('strong',m.label||m.name),el('small',(m.label?m.name+' · ':'')+(categories[m.category]||m.category)));row.append(identity,el('span',size(m.bytes),'model-size muted'),el('span',m.installed?'已安装':'未安装','badge'+(m.installed?'':' off')));const actions=el('div',undefined,'row-actions');
       if(m.installed){const open=el('button','定位');open.onclick=()=>run(open,()=>api('/api/models/open-folder',{category:m.category,name:m.name}));actions.append(open);}
       else if(m.download?.status==='downloading'){actions.append(el('span','下载 '+Math.floor(m.download.received/m.download.total*100)+'%','muted'));}
@@ -42,9 +45,9 @@
       const source=m.source||m.source_url; if(source&&/^https?:\/\//i.test(source)){const a=el('a','来源 ↗');a.href=source;a.target='_blank';a.rel='noopener noreferrer';actions.append(a);}
       const edit=el('button','备注');edit.onclick=()=>{editingModel=m;$('metadata-name').textContent=m.name;$('metadata-form').elements.label.value=m.label||'';$('metadata-form').elements.source.value=m.source||m.source_url||'';$('metadata-dialog').showModal();};actions.append(edit);row.append(actions);$('model-list').append(row);
     }
-    if(!rows.length)$('model-list').append(el('p','没有符合条件的模型。','note'));
+    if(!$('model-list').childElementCount)$('model-list').append(el('p','没有符合条件的模型。','note'));
   }
-  async function loadModels(){const data=await api('/api/models');models=data.groups.flatMap(g=>g.files.map(f=>({...f,category:g.name})));const selected=$('model-category').value;$('model-category').replaceChildren(new Option('全部分类',''),...data.groups.map(g=>new Option(categories[g.name]||g.name,g.name)));$('model-category').value=selected;renderModels();}
+  async function loadModels(){const data=await api('/api/models');packages=data.packages||[];models=data.groups.flatMap(g=>g.files.map(f=>({...f,category:g.name})));const selected=$('model-category').value;$('model-category').replaceChildren(new Option('全部分类',''),...data.groups.map(g=>new Option(categories[g.name]||g.name,g.name)));$('model-category').value=selected;renderModels();}
   for(const id of ['model-search','model-category','model-state'])$(id).addEventListener('input',renderModels);
   $('cancel-metadata').onclick=()=>{$('metadata-dialog').close();clean($('metadata-form'));};$('metadata-dialog').addEventListener('cancel',()=>clean($('metadata-form')));
   $('metadata-form').onsubmit=e=>{e.preventDefault();run(e.submitter||e.currentTarget.querySelector('[type=submit]'),async()=>{const form=e.currentTarget;await api('/api/models/edit',{id:editingModel.id,label:form.elements.label.value,source:form.elements.source.value});clean(form);$('metadata-dialog').close();await loadModels();notify('模型备注已保存');});};

@@ -755,7 +755,7 @@ def require_optional_weights(graph):
                for key, folder in folders.items() if key in node['inputs']
                and not (directory / folder / node['inputs'][key]).is_file()]
     if missing:
-        raise ValueError('请先在模型目录安装选用的模型文件：' + '、'.join(missing))
+        raise ValueError('请到模型库点击「一键下载」，缺少组件：' + '、'.join(missing))
 
 
 async def generate_moss_sft(request,body):
@@ -1121,6 +1121,7 @@ if __name__=='__main__':
     app.router.add_post('/api/settings/open-folder',app_settings.open_folder)
     app.router.add_post('/api/settings/paths',app_settings.update_paths)
     app.router.add_get('/settings',lambda request:web.FileResponse(HERE/'settings.html',headers={'Cache-Control':'no-cache'}))
+    app.router.add_get('/model-packages.js',lambda request:web.FileResponse(HERE/'model-packages.js',headers={'Cache-Control':'no-cache'}))
     app.router.add_get('/settings.js',lambda request:web.FileResponse(HERE/'settings.js',headers={'Cache-Control':'no-cache'}))
     app.router.add_get('/settings.css',lambda request:web.FileResponse(HERE/'settings.css',headers={'Cache-Control':'no-cache'}))
     app.router.add_post('/api/assistant/settings',deepseek_client.settings)
