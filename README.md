@@ -24,3 +24,15 @@ Generate images on your NVIDIA GPU. On first launch, LuminaUI prepares its own P
 ## 开发与打包 · Development
 
 在 Windows 的 Git 工作副本中运行 `python installer/build.py`，安装包生成于 `.runtime/dist/LuminaUI-Qwen21-Setup.exe`。仅准备依赖可运行 `powershell -ExecutionPolicy Bypass -File Start-Lumina.ps1 -PrepareOnly`。The installer build uses the Windows .NET Framework C# compiler. The package contains the studio and workflow definitions; model weights are fetched directly at first use.
+
+## 可选模型 / Optional models
+
+首次启动自动准备 Qwen-Image-2.1。需要其他模型时，将以下权重放入安装目录的 `ComfyUI/models` 对应子目录，再在工作台选择模型。Krea2 可任选一个主模型，两款共用编码器和 VAE。Moody Moss Mix V6 支持纯文本生图。
+
+First launch prepares Qwen-Image-2.1. To use an optional model, install its weights in the subdirectories below and select it in the workbench. Either Krea2 checkpoint uses the same encoder and VAE. Moody Moss Mix V6 supports text-to-image.
+
+| 模型 / Model | `diffusion_models/` | `text_encoders/` | `vae/` |
+| --- | --- | --- | --- |
+| Krea2 Moody Cutie | `moodyCutieMixFreeKrea2_v60_nvfp4.safetensors` | `qwen3vl_4b_fp8_scaled.safetensors` | `qwen_image_vae.safetensors` |
+| Krea2 Moody Mix | `moodyKrea2MixUncensoredV8SEGoes_v80_nvfp4.safetensors` | `qwen3vl_4b_fp8_scaled.safetensors` | `qwen_image_vae.safetensors` |
+| Moody Moss Mix V6 FP8 | `Moody-Moss-Mix-V6_00001__clean-fp8.safetensors` | `qwen3.5_9b_int8_convrot.safetensors` | `flux2-vae_small.safetensors` |

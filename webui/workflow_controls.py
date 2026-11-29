@@ -7,7 +7,7 @@ SCHEMA = json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf-
 
 def profile(body):
     model = body.get('generation_model', 'cutie')
-    if model in ('qwen', 'ray'):
+    if model in ('qwen', 'ray', 'moss_sft'):
         return model
     if model == 'pro_mix':
         return 'moody_zit_simple'

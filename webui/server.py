@@ -56,7 +56,8 @@ LAST_ACTIVITY=time.monotonic()
 RELEASED=False
 GENERATION_LORAS_ENABLED=False
 
-SAMPLERS={'euler','euler_ancestral','dpmpp_2m','dpmpp_2m_sde','dpmpp_sde'}
+TEXT_IMAGE_SIZES={'low':{'3:4':(576,768),'4:3':(768,576),'1:1':(768,768),'9:16':(576,1024),'16:9':(1024,576),'2:3':(512, 768),'3:2':(768, 512),'9:21':(384, 896),'21:9':(896, 384)},'medium':{'3:4':(768,1024),'4:3':(1024,768),'1:1':(1024,1024),'9:16':(720,1280),'16:9':(1280,720),'2:3':(768, 1152),'3:2':(1152, 768),'9:21':(480, 1120),'21:9':(1120, 480)},'high':{'3:4':(1152,1536),'4:3':(1536,1152),'1:1':(1536,1536),'9:16':(864,1536),'16:9':(1536,864),'2:3':(1024, 1536),'3:2':(1536, 1024),'9:21':(672, 1568),'21:9':(1568, 672)}}
+SAMPLERS={'er_sde','euler','euler_ancestral','dpmpp_2m','dpmpp_2m_sde','dpmpp_sde'}
 SCHEDULERS={'simple','normal','karras','beta'}
 
 def sampling_settings(body,defaults):
@@ -433,6 +434,8 @@ async def generate(request):
         if body.get('references'):raise ValueError('参考图重绘仅支持一张参考图')
         body['generation_model']='pro_mix'
         return await generate_krea(request,body,generation_loras_v2)
+    if body['preset']=='01_text_to_image' and body.get('generation_model')=='moss_sft':
+        return await generate_moss_sft(request,body)
     if body['preset']=='01_text_to_image':return await generate_krea(request,body,generation_loras_v2)
     if body['preset']=='02_character_consistency' and GENERATION_LORAS_ENABLED:
         generation_loras=await asyncio.to_thread(lora_manager.prepare,body,'qwen')
@@ -745,6 +748,66 @@ async def generate_seedvr2(request,body):
     job.update({k:body[k] for k in ('base_prompt','prompt_supplement','library_prompt','library_prompt_id','library_prompt_revision','camera_preset','camera_original_prompt','camera_prompt') if k in body})
     JOBS.append(job);save();record_generation_usage(job);return web.json_response(job)
 
+def require_optional_weights(graph):
+    folders = {'unet_name': 'diffusion_models', 'clip_name': 'text_encoders', 'vae_name': 'vae'}
+    directory = storage_paths.path('models')
+    missing = [str(Path(folder) / node['inputs'][key]) for node in graph.values()
+               for key, folder in folders.items() if key in node['inputs']
+               and not (directory / folder / node['inputs'][key]).is_file()]
+    if missing:
+        raise ValueError('请先在模型目录安装选用的模型文件：' + '、'.join(missing))
+
+
+async def generate_moss_sft(request,body):
+    global LAST_ACTIVITY,RELEASED
+    if any(body.get(key) for key in ('character_card_id','generation_references','lora_v2')):
+        raise ValueError('MOSS-Image SFT 官方文生图支持纯文本输入')
+    prompt=body.get('prompt','')
+    if not isinstance(prompt,str) or not prompt.strip() or len(prompt)>10000:
+        raise ValueError('请输入画面描述（最多 10000 字）')
+    negative=body.get('negative_prompt','')
+    if not isinstance(negative,str) or len(negative)>10000:
+        raise ValueError('负面提示词最多 10000 字')
+    ratio=body.get('ratio','2:3')
+    resolution=body.get('image_resolution','medium')
+    size=TEXT_IMAGE_SIZES.get(resolution,{}).get(ratio)
+    if size is None:
+        raise ValueError('无效的图片比例或分辨率')
+    width,height=size
+    raw_seed=body.get('seed','')
+    seed=int(raw_seed) if str(raw_seed).strip() else secrets.randbelow(2**32)
+    if not 0<=seed<2**64:
+        raise ValueError('种子超出范围')
+    defaults=workflow_controls.SCHEMA['models']['moss_sft']
+    steps,cfg,sampler,scheduler=sampling_settings(body,dict(
+        steps=defaults['steps'],cfg=defaults['cfg'],sampler_name=defaults['sampler'],scheduler=defaults['scheduler']))
+    settings=workflow_controls.resolve(body)
+    workflow=storage_paths.path('workflows')/'moss_image_sft_official_api.json'
+    if not workflow.is_file():
+        raise ValueError('缺少 MOSS-Image SFT 官方工作流文件')
+    graph=json.loads(workflow.read_text(encoding='utf-8'))
+    require_optional_weights(graph)
+    graph['18:17']['inputs']['value']=prompt.strip()
+    graph['18:16']['inputs']['switch']=settings['moss_prompt_upsampler']
+    if negative.strip():
+        graph['18:5']['inputs']['text']=negative.strip()
+    graph['18:6']['inputs'].update(width=width,height=height)
+    graph['18:7']['inputs'].update(seed=seed,steps=steps,cfg=cfg,sampler_name=sampler,scheduler=scheduler)
+    set_output_folder(graph,'01_text_to_image')
+    async with MEMORY_LOCK:
+        result=await backend(request.app,'/prompt',{'prompt':graph,'client_id':CLIENT})
+        LAST_ACTIVITY=time.monotonic();RELEASED=False
+    job=dict(prompt_id=result['prompt_id'],preset='01_text_to_image',label='文字生图 · Moody Moss Mix V6 FP8',
+             generation_model='moss_sft',generation_workflow='moss_sft',workflow_settings=settings,
+             model_file=graph['18:1']['inputs']['unet_name'],
+             image_resolution=resolution,width=width,height=height,prompt=prompt.strip(),original_prompt=prompt.strip(),
+             negative_prompt=graph['18:5']['inputs']['text'],seed=seed,ratio=ratio,image=None,status='queued',
+             created=time.time(),images=[],steps=steps,cfg=cfg,sampler_name=sampler,scheduler=scheduler,quality='pro')
+    job.update({key:body[key] for key in ('base_prompt','prompt_supplement','library_prompt','library_prompt_id',
+               'library_prompt_revision','camera_preset','camera_original_prompt','camera_prompt') if key in body})
+    JOBS.append(job);save();record_generation_usage(job);return web.json_response(job)
+
+
 async def generate_krea(request,body,generation_loras_v2=None):
     global LAST_ACTIVITY,RELEASED
     workflow_settings=workflow_controls.resolve(body)
@@ -765,11 +828,13 @@ async def generate_krea(request,body,generation_loras_v2=None):
         required=[storage_paths.path('models')/'diffusion_models/moodyProMix_collectorsEdition_fp8.safetensors',storage_paths.path('models')/'text_encoders/qwen_3_4b.safetensors',storage_paths.path('models')/'vae/ae.safetensors']
         if any(not item.is_file() for item in required):raise ValueError('Moody Pro Mix 配套模型不完整，请在模型库检查主模型、Qwen 3 文本编码器和 AE 解码组件')
     graph=json.loads(path.read_text(encoding='utf-8'))
+    if variant in ('cutie','mix_v8'):
+        require_optional_weights(graph)
     prompt=(generation_loras_v2['final_prompt'] if generation_loras_v2 else generation_loras['final_prompt'] if generation_loras else str(body.get('prompt',''))).strip()
     if not prompt or len(prompt)>10000:raise ValueError('请输入画面描述（最多 10000 字）')
     ratio=body.get('ratio','3:4')
     resolution=body.get('image_resolution','medium')
-    tiers={'low':{'3:4':(576,768),'4:3':(768,576),'1:1':(768,768),'9:16':(576,1024),'16:9':(1024,576),'2:3':(512, 768),'3:2':(768, 512),'9:21':(384, 896),'21:9':(896, 384)},'medium':{'3:4':(768,1024),'4:3':(1024,768),'1:1':(1024,1024),'9:16':(720,1280),'16:9':(1280,720),'2:3':(768, 1152),'3:2':(1152, 768),'9:21':(480, 1120),'21:9':(1120, 480)},'high':{'3:4':(1152,1536),'4:3':(1536,1152),'1:1':(1536,1536),'9:16':(864,1536),'16:9':(1536,864),'2:3':(1024, 1536),'3:2':(1536, 1024),'9:21':(672, 1568),'21:9':(1568, 672)}}
+    tiers=TEXT_IMAGE_SIZES
     if resolution not in tiers:raise ValueError('无效图像质量')
     sizes=tiers[resolution]
     if ratio not in sizes:raise ValueError('无效图片比例')

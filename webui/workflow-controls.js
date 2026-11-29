@@ -20,7 +20,7 @@
 
   function context() {
     const model=$('generation-model').value;
-    const profile=['qwen','ray'].includes(model)?model:model==='pro_mix'?'moody_zit_simple':$('generation-workflow').value;
+    const profile=['qwen','ray','moss_sft'].includes(model)?model:model==='pro_mix'?'moody_zit_simple':$('generation-workflow').value;
     return {model,profile,key:model+':'+profile};
   }
   function defaults(model, profile) {
