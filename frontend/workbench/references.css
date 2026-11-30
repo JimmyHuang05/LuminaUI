@@ -1,0 +1,213 @@
+#image-references-field > .help {
+  font-size: 10px;
+  color: var(--day-secondary, #777);
+  line-height: 1.6;
+  margin: 5px 0 12px;
+}
+#image-references-field .image-reference-card {
+  position: relative;
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 6px 13px;
+  padding: 13px;
+  border: 1px solid var(--day-line, #ffffff1c);
+  border-radius: 10px;
+  background: linear-gradient(
+    115deg,
+    var(--day-surface, #242424),
+    var(--day-surface, #1d1d1d)
+  );
+  transition: border-color 0.18s;
+}
+#image-references-field .image-reference-card:hover {
+  border-color: var(--day-line, #ffffff38);
+}
+#image-references-field .image-reference-heading {
+  grid-column: 2;
+  grid-row: 1;
+  height: 19px;
+  margin: 0;
+  padding-right: 22px;
+  align-items: center;
+}
+#image-references-field .image-reference-heading b {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 400;
+  color: var(--day-secondary, #92908c);
+}
+#image-references-field .reference-remove {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--day-secondary, #888);
+  font-size: 18px;
+  line-height: 24px;
+}
+#image-references-field .reference-remove:hover {
+  background: #ffffff12;
+  color: var(--day-ink, #eee);
+}
+#image-references-field .reference-pick {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1/3;
+  display: block;
+  width: 68px;
+  height: 68px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--day-line, #ffffff10);
+  border-radius: 6px;
+  background: var(--day-control, #303030);
+}
+#image-references-field .reference-pick img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+#image-references-field .has-reference .reference-pick > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5px 0;
+  background: #0009;
+  font-size: 10px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#image-references-field .has-reference .reference-pick:hover > span,
+#image-references-field .has-reference .reference-pick:focus-visible > span {
+  opacity: 1;
+}
+#image-references-field .comfy-select {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+}
+#image-references-field .reference-note {
+  grid-column: 1/-1;
+  grid-row: 3;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#image-references-field .reference-note summary {
+  font-size: 10px;
+  line-height: 20px;
+  color: var(--day-secondary, #858585);
+  list-style: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#image-references-field .reference-note summary::-webkit-details-marker {
+  display: none;
+}
+#image-references-field .reference-note summary:after {
+  content: "";
+  width:6px;
+  height:6px;
+  margin-inline:auto 3px;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  transform:rotate(45deg);
+  color: var(--day-secondary, #999);
+}
+#image-references-field .reference-note[open] summary:after {
+  transform:rotate(225deg);
+}
+#image-references-field .reference-note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  field-sizing:content;
+  margin: 8px 0 0;
+  padding: 8px;
+  border: 1px solid var(--day-line, #ffffff1c);
+  border-radius: 6px;
+  background: var(--day-canvas, #181818);
+  font-size: 11px;
+  line-height: 1.7;
+  resize:none;
+}
+#image-references-field .empty-reference {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 1px dashed var(--day-line, #ffffff26);
+  margin-top: 10px;
+}
+#image-references-field .empty-reference .reference-pick {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 11px;
+  color: var(--day-secondary, #aaa);
+}
+#image-references-field .empty-reference .reference-plus {
+  font-size: 19px;
+  font-weight: 300;
+  color: var(--day-secondary, #999);
+}
+#image-references-field .empty-reference small {
+  margin-left: auto;
+  font-size: 9px;
+  color: var(--day-secondary, #666);
+}
+#image-references-field .empty-reference:hover {
+  border-color: var(--day-line, #ffffff50);
+  background: #ffffff03;
+}
+#image-references-field [hidden] {
+  display: none !important;
+}
+
+#image-references-field .image-reference-card.has-reference {
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  grid-template-columns:68px minmax(0,1fr);
+  grid-template-rows:auto;
+  align-items:center;
+}
+#image-references-field .has-reference .reference-pick {
+  grid-area:1/1;
+  height:88px;
+}
+#image-references-field .has-reference .image-reference-heading {
+  grid-area:1/2;
+  align-self:start;
+}
+#image-references-field .has-reference:has(select) {
+  grid-template-rows:auto 1fr;
+}
+#image-references-field .has-reference:has(select) .reference-pick {
+  grid-row:1/3;
+}
+#image-references-field .has-reference > [data-ui-select] {
+  grid-area:2/2;
+  align-self:start;
+  min-width:0;
+}

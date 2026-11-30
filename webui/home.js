@@ -5,12 +5,7 @@
   $('welcome-time').textContent = now.getHours() < 6 ? '夜深了，欢迎回来。' : now.getHours() < 12 ? '上午好，欢迎回来。' : now.getHours() < 18 ? '下午好，欢迎回来。' : '晚上好，欢迎回来。';
   const element = (tag, className, text) => {const node=document.createElement(tag);if(className)node.className=className;if(text!=null)node.textContent=text;return node;};
   const date = value => {const d=new Date(Number(value)*1000);return Number.isFinite(d.getTime())?d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'时间未记录';};
-  const route = url => {
-    if(location.protocol !== 'file:')return url;
-    const target=new URL(url,'http://preview');
-    const pages={'/workbench':'index.html','/resources':'resources.html','/generated':'generated.html','/image-reader':'image-reader.html','/pe-chat':'pe-chat.html'};
-    return (pages[target.pathname]||'home.html')+target.search;
-  };
+  const route = window.LuminaUI.pageHref;
   function empty(host, text, href, label) {
     const content=element('div','empty',text);
     if(href){const a=element('a','',label);a.href=route(href);content.append(a);}

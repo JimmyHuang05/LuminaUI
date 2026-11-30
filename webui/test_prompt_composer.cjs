@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync(__dirname+'/index.html','utf8');
-const busy=source.split(/\r?\n/).find(line=>line.trim().startsWith('function busy(value)'));
+const source=fs.readFileSync(__dirname+'/../frontend/workbench/prompt-composer.js','utf8');
+const busy=source.slice(source.indexOf('function busy(value)'),source.indexOf('const coverEditor',source.indexOf('function busy(value)')));
 for(const draft of ['', 'A ceramic cup']){
   const controls=Array.from({length:8},()=>({disabled:false}));
   const context={pending:false,creator:{querySelectorAll:()=>controls},draft,versions:[],save:controls[0],apply:controls[1],undo:controls[2],formatButton:controls[3],scheduleSave(){}};

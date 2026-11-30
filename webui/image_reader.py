@@ -53,7 +53,7 @@ async def recognize(path,provider):
     except (KeyError,IndexError,TypeError) as error:raise ValueError('本地模型返回格式异常') from error
 
 async def page(request):
-    raise web.HTTPFound('/pe-chat?mode=image')
+    return web.FileResponse(Path(__file__).with_name('image-reader.html'), headers={'Cache-Control':'no-cache'})
 
 async def describe(request):
     provider=request.query.get('model')

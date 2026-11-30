@@ -1,50 +1,390 @@
 /* Loaded for the light appearance only. Keep artwork and image overlays in their native colors. */
 :root:root {
-  --day-canvas:#f4f4f2; --day-surface:#fff; --day-control:#eeefed;
-  --day-selected:#d9e3ed; --day-action:#34383e; --day-inverse:#fff;
-  --day-ink:#26292d; --day-secondary:#565d65;
-  --day-line:#d6d9db; --day-line-strong:#87919b;
-  color-scheme:light; color:#292a2c; background:#f6f5f2;
-  --bg:#f6f5f2; --panel:#fff; --muted:#65666a; --line:#d9d8d5; --accent:#55585d;
-  --studio-bg:var(--bg); --studio-text:#292a2c; --studio-control:#eeedea;
+  --ui-background:#ffffff; --ui-card:#fff; --ui-foreground:#242424;
+  --ui-muted:#f4f4f5; --ui-muted-text:#626269; --ui-border:#e4e4e7; --ui-input:#d4d4d8;
+  --ui-primary:#e6e6e8; --ui-accent:#ededee; --ui-accent-text:#464649; --ui-ring:#464649;
+  --day-canvas:var(--ui-background); --day-surface:var(--ui-card); --day-control:var(--ui-muted);
+  --day-selected:var(--ui-accent); --day-action:var(--ui-primary); --day-inverse:#232324;
+  --day-ink:var(--ui-foreground); --day-secondary:var(--ui-muted-text);
+  --day-line:var(--ui-border); --day-line-strong:#83838b;
+  color-scheme:light; color:var(--ui-foreground); background:var(--ui-background);
+  --bg:var(--ui-background); --panel:var(--ui-card); --muted:var(--ui-muted-text); --line:var(--ui-border); --accent:var(--ui-accent-text);
+  --studio-bg:var(--bg); --studio-text:#202022; --studio-control:#f3f3f4;
   --studio-muted:var(--muted); --studio-line:var(--line);
   --lumina-bg:var(--day-canvas); --lumina-panel:var(--day-surface);
   --lumina-text:var(--day-ink); --lumina-muted:var(--day-secondary); --lumina-line:var(--day-line);
 }
-html body { color:#292a2c; background:var(--bg); }
-html body :is(h1,h2,h3,h4,.wordmark,.brand,.studio-brand,.studio-breadcrumb,.shortcuts b,.prompt-copy b,.device-name,.gallery-title h2) { color:#292a2c; }
+html body { color:#202022; background:var(--bg); }
+html body :is(h1,h2,h3,h4,.wordmark,.brand,.studio-brand,.studio-breadcrumb,.shortcuts b,.prompt-copy b,.device-name,.gallery-title h2) { color:#202022; }
 html body :is(.header-tools,.entry-icon,.eyebrow,.queue-line,.text-link,.micro,.device-label,.device-meta,.collection-count,.empty,.shortcuts small,.empty a,footer) { color:#646468; }
 html body :is(.masthead,.studio-topbar,.hardware,.shortcuts a,.settings-nav,.card,.toolbar,.studio-tools,.section-heading,.device,.recent-panel) { border-color:var(--line); }
-html body :is(dialog,.card,.settings-nav,.studio-tools input,.studio-tools select,.page input,.page select,.page textarea) { color:#292a2c; background-color:#fff; border-color:var(--line); }
+html body :is(dialog,.card,.settings-nav,.studio-tools input,.studio-tools select,.page input,.page select,.page textarea) { color:#202022; background-color:#fff; border-color:var(--line); }
 body[data-lumina-page="home"] :is(.primary,.primary span) { color:white; background:#28292c; }
-body[data-lumina-page="home"] .image-grid>.empty { background:#eeedea; border-color:var(--line); }
+body[data-lumina-page="home"] .image-grid>.empty { background:#f3f3f4; border-color:var(--line); }
 body[data-lumina-page="home"] .image-grid>.empty::before { color:#aaa8a4; }
 body[data-lumina-page="home"] .image-card { background:#e6e5e2; }
 body[data-lumina-page="home"] .quiet { color:#505154; }
-body[data-lumina-page="workbench"] :is(header,.sidebar,.settings,.canvas-panel,.panel,.history,.system-panel,.queue-panel,.run-toolbar,.view-toolbar,.editor-tools,.toolbar h3,.settings-title,.properties-tabs,.history-toolbar,.preview,.batch-display) {
-  background-color:#f6f5f2; color:#303135; border-color:#d6d5d2;
+body[data-lumina-page="workbench"] :is(header,.sidebar,.settings,.canvas-panel,.panel,.history,.system-panel,.queue-panel,.run-toolbar,.view-toolbar,.editor-tools,.toolbar h3,.settings-title,.properties-tabs,.history-toolbar,.preview) {
+  background-color:#f7f7f8; color:#242426; border-color:#e4e4e6;
 }
 body[data-lumina-page="workbench"] :is(.sidebar .tab,.settings label,.settings small,.settings summary,.properties-tabs span,.toolbar,.muted,.badge) { color:#51545a; }
 body[data-lumina-page="workbench"] :is(.tab.active,.properties-tabs span,.upload,button,input,select,textarea,.simple-panel select,.simple-panel textarea) {
-  color:#303135; background-color:#ebeae7; border-color:#cdccc8;
+  color:#242426; background-color:#f3f3f4; border-color:#e4e4e6;
 }
-body[data-lumina-page="workbench"] :is(#submit,.primary) { background-color:#343539; color:white; }
+body[data-lumina-page="workbench"] :is(#submit,.primary) { background-color:var(--day-action); color:var(--day-ink); }
 body.studio-page :is(.studio-heading,.studio-topbar,.studio-tools,.studio-footer) { background-color:var(--bg); color:var(--studio-text); }
 body.studio-page :is(button,input,select,textarea,.studio-home,.studio-content .toolbar) { background-color:var(--studio-control); color:var(--studio-text); border-color:var(--line); }
-body:has(.settings-nav) :is(button,input,select,textarea) { background:#eeedea; color:#292a2c; border-color:var(--line); }
+body:has(.settings-nav) :is(button,input,select,textarea) { background:#f3f3f4; color:#202022; border-color:var(--line); }
 body:has(.settings-nav) :is(button.active,.primary) { background:#353538; color:white; }
-body[data-lumina-page="workbench"] .generation-placeholder { background:#f0f1ef; color:var(--day-secondary); }
+body[data-lumina-page="workbench"] .generation-placeholder { background:#fff; color:var(--day-secondary); }
 body[data-lumina-page="workbench"] .canvas-panel { background-image:none; }
 body[data-lumina-page="workbench"] :is(.rail-brand,.rail-brand svg) { color:var(--day-ink); }
 body :is(button,input,select,textarea,a,summary):focus-visible { outline:2px solid #376a98; outline-offset:2px; }
 body ::placeholder { color:#646a72; opacity:1; }
 body[data-lumina-page="home"] :is(.text-link,.collection-count,.prompt-copy small,.device-label,.device-meta,.queue-line,.micro) { color:var(--day-secondary); }
 body:has(.settings-nav) .settings-nav button.active span { color:var(--day-inverse); }
-body[data-lumina-page="workbench"] .resource-tabs button[aria-selected=true] { background:var(--day-selected); border-color:#a4b5c5; }
-body[data-lumina-page="workbench"] .sidebar :is(button,.tab,.rail-button) {
-  background:transparent !important;
+body[data-lumina-page="workbench"] .resource-tabs button[aria-selected=true] { background:var(--day-selected); border-color:#bccde2; }
+
+/* Use the workbench palette on controls outside the main canvas. */
+body .pe-chat-form button[type=submit]{background:var(--day-action);color:var(--day-inverse)}
+body .pe-chat-form button[type=submit]:hover:not(:disabled){background:#434850}
+body .resource-badge{color:white;background:#202022d9}
+body .lumina-media-notice[role=alert]{color:#862e28;background:#fff4f1}
+body :is(.comfy-popup,.lumina-context-menu,.menu-panel,.pe-model-options){max-width:calc(100vw - 20px);overflow-wrap:anywhere}
+body .lumina-context-menu button:hover,body .menu-option:hover{background:var(--day-selected)}
+
+/* Shared light-theme selection controls. */
+body #image-references-field .image-reference-card { background:#f3f3f4; }
+body #image-references-field .empty-reference:hover { background:#e5e4e1; }
+html body :is(.comfy-select button.comfy-select-trigger,select:not(.comfy-native-select):not([multiple]):not([size])) {
+  box-sizing:border-box; min-width:0; max-width:100%; height:40px; min-height:40px;
+  padding:0 30px 0 10px; border:1px solid #e4e4e6; border-radius:6px;
+  background-color:#f3f3f4; color:var(--day-ink); font:inherit; font-size:12px;
 }
-body[data-lumina-page="workbench"] .sidebar :is(button,.tab,.rail-button):hover { color:#31557b; }
-body[data-lumina-page="workbench"] .sidebar :is(.tab.active,.rail-button.active,[aria-expanded="true"],[aria-pressed="true"]) {
-  color:#31557b; box-shadow:inset 2px 0 #54789b;
+html body select:not(.comfy-native-select):not([multiple]):not([size]) {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2387919b'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+}
+html body :is(.comfy-select-trigger,select):focus-visible { outline:2px solid #54789b; outline-offset:2px; }
+html body .comfy-popup[role=listbox] {
+  padding:4px; box-sizing:border-box; max-height:min(340px,50vh); overflow-y:auto;
+  border:1px solid var(--day-line); border-radius:8px; background:var(--day-surface);
+  box-shadow:0 4px 16px #24272b24;
+}
+html body[data-lumina-page] .comfy-popup[role=listbox] button[role=option] {
+  border:0; border-radius:4px; min-height:32px; padding:6px 10px;
+  color:var(--day-ink); background:transparent; text-align:left;
+}
+html body[data-lumina-page] .comfy-popup[role=listbox] button[aria-selected=true] { background:#f3f3f4; font-weight:600; }
+html body[data-lumina-page] .comfy-popup[role=listbox] button:is(:hover,:focus-visible) { background:#e1e5e8; }
+
+/* Light surfaces and functional glass share the same material settings. */
+:root:root {
+  --glass-fill: #fff;
+  --glass-filter: none;
+  --glass-shadow: 0 1px 3px #18181b0d;
+  --field-fill: #f3f3f4;
+  --day-link: var(--ui-accent-text);
+}
+body[data-lumina-page=workbench] {
+  --settings-width: clamp(300px, 26vw, 368px);
+  --control-border: #cdced6; --control-hover-border: #b9bbc6;
+  --field-fill: #fff; --control-radius: 6px; --panel-radius: 8px;
+  --glass-fill: #fff; --glass-filter: none; --glass-shadow: 0 2px 6px #1c20240d;
+  accent-color: var(--day-action);
+  font-family: var(--ui-font);
+}
+body[data-lumina-page=workbench] .canvas-panel {
+  background: var(--day-control);
+}
+body[data-lumina-page=workbench] #preview { background: transparent; }
+body[data-lumina-page=workbench] .generation-placeholder {
+  background: #fff; border: 1px solid var(--day-line); border-radius: 4px;
+  box-shadow: 0 2px 6px #1c20240a;
+}
+body[data-lumina-page=workbench] .generation-placeholder.is-idle .generation-placeholder-label {
+  flex-direction: column; gap: 16px; font-size: 12px; letter-spacing: .03em;
+}
+body[data-lumina-page=workbench] .generation-placeholder.is-idle .generation-placeholder-label::before {
+  content: ''; width: 40px; height: 40px; border-radius: var(--panel-radius);
+  background: var(--day-control) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2360646c' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.3'/%3E%3Cpath d='m4 17 4-4 3 3 5-6 4 5'/%3E%3C/svg%3E") center / 22px no-repeat;
+  box-shadow: none;
+}
+body[data-lumina-page=workbench] section.panel.settings {
+  background: #fff; border-left: 1px solid var(--day-line);
+}
+body[data-lumina-page=workbench] .settings > form { width: 100%; padding: 24px 20px 20px; }
+body[data-lumina-page=workbench] .simple-intro {
+  margin-bottom: 16px; padding-bottom: 13px; border-bottom: 1px solid var(--day-line);
+}
+body[data-lumina-page=workbench] .simple-intro h2 { font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+body[data-lumina-page=workbench] #simple-intro:empty { display: none; }
+body[data-lumina-page=workbench] .simple-fields > .field { margin-bottom: 16px; }
+body[data-lumina-page=workbench] .simple-fields .field > label:not(.upload) {
+  color: var(--day-ink); font-size: 12px; line-height: 1.55; font-weight: 400; letter-spacing: normal;
+}
+body[data-lumina-page=workbench] :is(.sidebar,.run-toolbar,.view-toolbar,#result-actions,#editor-tools,.queue-panel),
+html body .comfy-popup[role], body .lumina-context-menu {
+  background: var(--glass-fill); backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--day-line); box-shadow: var(--glass-shadow);
+}
+body[data-lumina-page=workbench] .sidebar {
+  --rail-button-size: 44px;
+  border-width: 0 1px 0 0; box-shadow: none; align-items: center;
+}
+body[data-lumina-page=workbench] .sidebar :is(.tab,.rail-button) {
+  box-sizing: border-box; width: var(--rail-button-size); height: var(--rail-button-size);
+  min-height: var(--rail-button-size); margin: 3px auto; border-radius: var(--control-radius);
+  background: transparent;
+}
+body[data-lumina-page=workbench] .sidebar :is(.tab,.rail-button):hover {
+  background: var(--day-control); color: var(--day-ink);
+}
+body[data-lumina-page=workbench] .sidebar :is(.tab.active,.rail-button.active,[aria-expanded=true],[aria-pressed=true]) {
+  background: var(--day-selected) !important; box-shadow: none; color: var(--day-link);
+}
+body[data-lumina-page=workbench] :is(.run-toolbar,.view-toolbar,#result-actions,#editor-tools) { border-radius: var(--panel-radius); }
+body[data-lumina-page=workbench] .run-toolbar { top: 12px; right: 12px; }
+body[data-lumina-page=workbench] .view-toolbar { right: 12px; bottom: 12px; }
+body[data-lumina-page=workbench] :is(.view-toolbar,.run-toolbar,#result-actions) :is(button,output) {
+  background-color: transparent; border-radius: var(--control-radius);
+}
+body[data-lumina-page=workbench] :is(.run-toolbar #submit) {
+  color: #232324; background: var(--day-action); border-color: var(--day-action); font-weight: 600;
+}
+body[data-lumina-page=workbench] .run-toolbar #submit::before { border-left-color: currentColor; }
+body[data-lumina-page=workbench] .run-toolbar #submit:hover:not(:disabled) { background:#e9ac32; }
+html body[data-lumina-page] :is(.comfy-select button.comfy-select-trigger,select:not(.comfy-native-select):not([multiple]):not([size])),
+body[data-lumina-page=workbench] .simple-fields :is(textarea,input:not([type=file]):not([type=checkbox]):not([type=range])) {
+  border-radius: 6px; background-color: var(--field-fill); border: 1px solid var(--day-line);
+  color: var(--day-ink); font-family: inherit; font-size: 13px;
+}
+body[data-lumina-page=workbench] .simple-fields :is(.upload,.empty-reference,.image-reference-card) {
+  color: var(--day-secondary); background: var(--day-control); border-radius: var(--control-radius);
+}
+body[data-lumina-page=workbench] .simple-fields .upload {
+  padding: 16px 12px; border: 1px dashed #acb8c8; min-height: 62px;
+}
+body[data-lumina-page=workbench] .simple-fields .upload:is(:hover,:focus-within) {
+  border-color: var(--day-link); background: var(--day-selected);
+}
+.qwen-edit-controls > :is(textarea,input[type=file]) { margin-bottom: 14px; }
+body #q-edit-mask { width:100%; min-height:38px; border-radius:var(--control-radius); color:var(--day-link); background:var(--day-selected); }
+#q-edit-padding { min-width:0; margin:0; padding:0; border:0; }
+#q-edit-padding legend { padding:0; margin-bottom:8px; font-weight:550; font-size:12px; }
+#q-edit-padding .padding-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#q-edit-padding label { display:flex; align-items:center; margin:0; gap:8px; font-size:12px; }
+body[data-lumina-page=workbench] #q-edit-padding input { min-width:0; flex:1; height:36px; padding:0 7px; margin:0; }
+body #form .qwen-edit-controls [hidden],body #form .qwen-edit-controls[hidden] { display:none!important; }
+html body .comfy-popup[role=listbox] { border-radius:14px; padding:5px; }
+html body[data-lumina-page] .comfy-popup[role=listbox] button[role=option] { min-height:35px; border-radius:9px; }
+html body[data-lumina-page] .comfy-popup[role=listbox] button[aria-selected=true] { color:var(--day-link); background:var(--day-selected); }
+body[data-lumina-page=workbench] :is(#history-drawer,#prompts-drawer,#models-drawer) {
+  background:var(--day-canvas); border-right:1px solid var(--day-line);
+}
+body[data-lumina-page=workbench] #prompts-drawer .resource-tabs {
+  background:var(--day-control); margin:8px 12px; padding:3px; border:0; border-radius:var(--panel-radius); gap:2px;
+}
+body[data-lumina-page=workbench] #prompts-drawer .resource-tabs button {
+  border:0; border-radius:var(--control-radius); color:var(--day-secondary); background:transparent;
+}
+body[data-lumina-page=workbench] #prompts-drawer .resource-tabs button[aria-selected=true] {
+  color:var(--day-ink); background:#fff; box-shadow:0 1px 4px #2830441c;
+}
+body[data-lumina-page=workbench] :is(.resource-workflow,.prompt-card,.model-package) {
+  background:#fff; border:1px solid var(--day-line); border-radius:var(--panel-radius);
+}
+body[data-lumina-page=workbench] .resource-workflow a { color:var(--day-link); }
+body[data-lumina-page] :is(.studio-topbar,.masthead) { color:var(--day-ink); background:transparent; }
+body[data-lumina-page=home] .primary { border-radius:12px; background:var(--day-action); }
+body[data-lumina-page=home] .primary span { background:transparent; }
+body.studio-page .studio-topbar nav,body[data-lumina-page=home] .header-tools {
+  background:var(--glass-fill); border:1px solid var(--day-line); border-radius:8px;
+  padding:7px 14px; box-shadow:var(--glass-shadow); backdrop-filter:var(--glass-filter);
+}
+body:has(.settings-nav) :is(.card,.settings-nav button) { border-radius:12px; }
+body:has(.settings-nav) .settings-nav button.active { background:var(--day-selected); color:var(--day-link); }
+body:has(.settings-nav) .settings-nav button.active span { color:var(--day-link); }
+html body :is(button,input,textarea,select,a,summary):focus-visible { outline:2px solid var(--ui-ring); outline-offset:2px; }
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  :root:root { --glass-fill:#fff; --glass-filter:none; --glass-shadow:none; }
+}
+
+/* On compact windows the inspector opens below the toolbar so its toggle remains reachable. */
+@media(max-width:650px) {
+  body[data-lumina-page=workbench]:not(.settings-collapsed) .settings {
+    top:68px; bottom:8px; right:8px; height:auto; max-width:calc(100vw - 70px);
+    border:1px solid var(--day-line); border-radius:var(--panel-radius);
+    box-shadow:0 8px 26px #24385320;
+  }
+  body[data-lumina-page=workbench] .run-toolbar { gap:3px; max-width:calc(100% - 16px); }
+  body[data-lumina-page=workbench] :is(#editor-tools,.queue-panel) { max-height:40dvh; overflow:auto; }
+}
+@media(max-width:650px) {
+  body[data-lumina-page=home] { overflow-y:auto; }
+  body[data-lumina-page=home] .home {
+    height:auto; min-height:100dvh; display:flex; flex-direction:column; gap:16px; padding:0 18px 12px;
+  }
+  body[data-lumina-page=home] .masthead { min-height:60px; flex-shrink:0; }
+  body[data-lumina-page=home] .header-tools { gap:8px; padding:5px 10px; }
+  body[data-lumina-page=home] .studio-layout { display:flex; flex-direction:column; padding:0; gap:22px; }
+  body[data-lumina-page=home] .studio-sidebar { display:grid; grid-template-columns:1fr; gap:16px; }
+  body[data-lumina-page=home] .welcome h1 br { display:none; }
+  body[data-lumina-page=home] .shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  body[data-lumina-page=home] .shortcuts a { padding:9px; border:1px solid var(--day-line); border-radius:10px; background:#fff; }
+  body[data-lumina-page=home] .image-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:auto; }
+  body[data-lumina-page=home] #recent-images .image-card { grid-area:auto; aspect-ratio:1; border-radius:10px; }
+  body[data-lumina-page=home] .image-grid>.empty { min-height:160px; }
+  body[data-lumina-page=home] :is(.hardware,footer) { min-height:36px; }
+  body.studio-page[data-studio-page=reader] .workspace {
+    display:flex; flex-direction:column; min-height:0; height:auto; max-height:none; gap:16px;
+  }
+  body.studio-page[data-studio-page=reader] .image-panel { height:32dvh; min-height:200px; flex:none; }
+  body.studio-page[data-studio-page=reader] .result-panel { height:auto; min-height:200px; flex:none; }
+  body.studio-page[data-studio-page=reader] .studio-content { overflow:auto; }
+}
+body[data-lumina-page=workbench] #editor-tools button.active {
+  background:var(--day-selected); color:var(--day-link); border-color:var(--control-border);
+}
+body[data-lumina-page=workbench] #editor-stage { background:transparent; }
+body[data-lumina-page=workbench] :is(.run-toolbar,.view-toolbar) button:not(:disabled):hover {
+  background-color:var(--day-selected); color:var(--day-ink);
+}
+body[data-lumina-page=workbench] .run-toolbar #submit:not(:disabled):hover {
+  color:#232324; background-color:#e9ac32;
+}
+
+body[data-lumina-page=workbench] #form :is(.comfy-select-trigger,.q-reference-picker,textarea,input[type=number],input[type=text]) {
+  border-radius: var(--control-radius); border-color: var(--control-border);
+}
+body[data-lumina-page=workbench] #form :is(.comfy-select-trigger,textarea,input[type=number],input[type=text]):hover {
+  border-color: var(--control-hover-border);
+}
+body[data-lumina-page=workbench] :is(button,input,textarea,select,a,summary):focus-visible {
+  outline: 2px solid var(--day-link); outline-offset: 2px;
+}
+body[data-lumina-page=workbench] .comfy-popup[role] { border-radius: var(--panel-radius); }
+body[data-lumina-page=workbench] .comfy-popup[role] button[role] { border-radius: 4px; }
+body[data-lumina-page=workbench] .comfy-popup[role] button[role]:is(:hover,:focus-visible) {
+  background: var(--day-selected); color: var(--day-link);
+}
+
+/* Pointer-based inspectors can be denser while touch controls need more room. */
+@media (min-width:651px) and (pointer:fine) {
+  body[data-lumina-page=workbench] .simple-fields > .field { margin-bottom: 14px; }
+  #form .simple-fields :is(button.comfy-select-trigger,select:not(.comfy-native-select)) {
+    min-height: 32px; height: 32px; padding-block: 3px;
+    background-color: var(--field-fill); box-shadow: none;
+  }
+}
+@media (pointer:coarse) {
+  #form .simple-fields :is(button.comfy-select-trigger,select:not(.comfy-native-select)),
+}
+
+/* Shared shadcn surfaces for the library, preferences, reader and workbench. */
+html body[data-lumina-page] :is(.studio-heading,.section-heading,.settings-nav,.studio-topbar,.masthead) {
+  color:var(--ui-foreground); border-color:var(--ui-border);
+}
+html body[data-lumina-page] :is(input[data-slot=input],textarea[data-slot=textarea]) {
+  color:var(--ui-foreground); background:var(--ui-card); border:1px solid var(--ui-input); border-radius:6px;
+}
+html body[data-lumina-page] :is(.primary[data-slot=button],#recognize,.welcome a.primary,.welcome a.primary span) {
+  background:var(--ui-primary); color:#232324; border-color:transparent; border-radius:6px;
+}
+html body[data-lumina-page] button[data-slot=button]:disabled { opacity:.55; }
+html body[data-lumina-page] :is(.card[data-slot=card],.resource-workflow,.model-package) {
+  background:var(--ui-card); border:var(--lumina-card-border); border-radius:var(--lumina-card-radius); box-shadow:var(--lumina-card-shadow);
+}
+html body[data-lumina-page] :is(.studio-note,.eyebrow,.studio-breadcrumb) { color:var(--ui-muted-text); }
+html body[data-lumina-page] .simple-fields > .field { padding-inline:0; }
+html body[data-lumina-page] .simple-intro { padding-bottom:16px; margin-bottom:18px; }
+html body[data-lumina-page] .simple-fields label { letter-spacing:normal; }
+html body[data-lumina-page] .settings-nav button.active { background:var(--ui-accent); color:var(--ui-accent-text); }
+
+body[data-lumina-page=workbench] #form textarea[data-slot=textarea]:not(.workbench-prompt) { font:400 14px/1.7 var(--ui-font); }
+body[data-lumina-page=workbench] :is(#submit) { font-weight:500; }
+
+/* Neutral light controls. Navigation highlights the current destination. */
+html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):not(:where(.history-card,.image-card,.reference-pick,.local-drop)) {
+  border-color:transparent;
+  box-shadow:none;
+  background-color:transparent;
+  color:var(--ui-foreground);
+}
+html body[data-lumina-page] :is(.settings-nav nav,.sidebar) button {
+  background:transparent;
+  color:var(--ui-foreground);
+}
+html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):not(:disabled):hover {
+  background-color:#e9e9eb;
+  color:var(--ui-foreground);
+}
+html body[data-lumina-page] :is(.settings-nav nav,.sidebar) button:is(.active,[aria-current=page],[aria-expanded=true]),
+html body[data-lumina-page] button:is([aria-selected=true],[aria-pressed=true]) {
+  background:var(--ui-accent);
+  color:var(--ui-foreground);
+}
+html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):focus-visible {
+  outline:2px solid var(--ui-ring);
+  outline-offset:2px;
+}
+
+/* Apply the idle state consistently across legacy buttons and shadcn triggers. */
+html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):not(:where(
+  :hover,:active,.active,.selected,[role=alertdialog] button,dialog .form-actions button,[aria-current=page],[aria-expanded=true],
+  [aria-selected=true],[aria-pressed=true],[aria-checked=true],
+  [data-state=active],[data-state=open],[data-state=on],[data-state=checked]
+)) {
+  background-color:transparent !important;
+}
+html body[data-lumina-page] .welcome a.primary span { background-color:transparent; }
+html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):not(:disabled):active {
+  background-color:var(--ui-accent);
+}
+
+/* Every editable field in the light inspector uses the same transparent surface. */
+html body[data-lumina-page=workbench] #form :is(
+  textarea, input[type=text], input[type=number], input:not([type]),
+  [data-slot=select-trigger], .upload, .q-reference-picker,
+  #image-references-field .image-reference-card
+) {
+  background-color:transparent;
+  border-color:var(--ui-border);
+  box-shadow:none;
+}
+html body[data-lumina-page=workbench] #form :is(.empty-reference .reference-pick) {
+  background-color:transparent;
+  box-shadow:none;
+}
+html body[data-lumina-page=workbench] #form :is(textarea,input,[data-slot=select-trigger],.upload,.reference-pick):focus-visible,
+html body[data-lumina-page=workbench] #form .q-reference-picker:focus-within {
+  outline:2px solid var(--ui-ring);
+  outline-offset:2px;
+}
+
+html body[data-lumina-page] :is([data-slot=search-field], input[type=search], .toolbar .search, #model-search),
+html body[data-lumina-page] [data-slot=search-field] > input {
+  background-color:transparent;
+}
+
+/* The shared shell defaults to dark; native controls follow the active light appearance. */
+html body[data-lumina-page] { color-scheme:light; }
+
+/* Square icon buttons on the light workbench rail. */
+body[data-lumina-page=workbench] .sidebar > :is(#assets-slot,.tabs,.rail-bottom) {
+  align-self: stretch;
+}
+html body[data-lumina-page=workbench] .sidebar button:is(.tab,.rail-button) {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body[data-lumina-page=workbench] .sidebar button:focus-visible {
+  outline-offset: -3px;
 }

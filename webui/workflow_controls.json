@@ -1,6 +1,5 @@
 {
   "fields": {
-    "moss_prompt_upsampler": {"label": "提示词扩写", "type": "boolean", "default": false, "help": "使用官方模板的本地 Qwen 文本编码器扩写画面描述。"},
     "refine_steps": {
       "label": "细化步数",
       "default": 4,
@@ -87,7 +86,10 @@
     }
   },
   "profiles": {
-    "moss_sft": {"label": "Moody Moss Mix V6 · 文生图预设", "fields": ["moss_prompt_upsampler"]},
+    "moss_sft": {
+      "label": "Moody Moss Mix V6 · 文生图预设",
+      "fields": []
+    },
     "moody_krea2_simple": {
       "label": "Krea2 Simple",
       "fields": [
@@ -139,10 +141,19 @@
       "fields": [
         "character_strength"
       ]
+    },
+    "qwen21_turbo": {
+      "label": "Qwen-Image-2.1 Turbo",
+      "fields": []
     }
   },
   "models": {
-    "moss_sft": {"steps": 18, "cfg": 3, "sampler": "er_sde", "scheduler": "simple"},
+    "moss_sft": {
+      "steps": 18,
+      "cfg": 3,
+      "sampler": "er_sde",
+      "scheduler": "simple"
+    },
     "cutie": {
       "steps": 8,
       "cfg": 1,
@@ -175,6 +186,12 @@
       "steps": 25,
       "cfg": 2,
       "sampler": "euler_ancestral",
+      "scheduler": "simple"
+    },
+    "qwen21_turbo": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
       "scheduler": "simple"
     }
   }

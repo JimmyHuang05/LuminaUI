@@ -1,6 +1,6 @@
 (() => {
   const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-  let token='',settings,assistant,packages=[],models=[],noticeTimer,editingModel,dirty=new Set();
+  let token='',settings,assistant,packages=[],models=[],noticeTimer,dirty=new Set();
   const titles={models:['生图模型','管理模型、编码器、LoRA 与放大组件。'],workflows:['工作流','管理已接入的创作流程。'],pe:['PE 模型','管理云端连接与本地模型。'],runtime:['文件与存储','为模型、作品与应用数据选择保存位置。']};
   if(window.luminaDesktop?.getClosePreferences){
     titles.desktop=['窗口行为','设置关闭主窗口后的行为。'];
@@ -43,18 +43,28 @@
       else if(m.download_url){const download=el('button',m.download?.status==='error'?'重试下载':'下载');download.onclick=()=>run(download,async()=>{await api('/api/models/download',{id:m.id});await loadModels();notify('已开始下载 '+m.name);});actions.append(download);}
       if(m.download?.status==='error')identity.append(el('small',m.download.error));
       const source=m.source||m.source_url; if(source&&/^https?:\/\//i.test(source)){const a=el('a','来源 ↗');a.href=source;a.target='_blank';a.rel='noopener noreferrer';actions.append(a);}
-      const edit=el('button','备注');edit.onclick=()=>{editingModel=m;$('metadata-name').textContent=m.name;$('metadata-form').elements.label.value=m.label||'';$('metadata-form').elements.source.value=m.source||m.source_url||'';$('metadata-dialog').showModal();};actions.append(edit);row.append(actions);$('model-list').append(row);
+      const edit=el('button','备注');edit.onclick=()=>window.LuminaUI.editModelInfo(m, async values => {
+        await api('/api/models/edit', values);
+        await loadModels();
+        notify('模型备注已保存');
+      }, clean);
+      actions.append(edit);row.append(actions);$('model-list').append(row);
     }
     if(!$('model-list').childElementCount)$('model-list').append(el('p','没有符合条件的模型。','note'));
   }
   async function loadModels(){const data=await api('/api/models');packages=data.packages||[];models=data.groups.flatMap(g=>g.files.map(f=>({...f,category:g.name})));const selected=$('model-category').value;$('model-category').replaceChildren(new Option('全部分类',''),...data.groups.map(g=>new Option(categories[g.name]||g.name,g.name)));$('model-category').value=selected;renderModels();}
   for(const id of ['model-search','model-category','model-state'])$(id).addEventListener('input',renderModels);
-  $('cancel-metadata').onclick=()=>{$('metadata-dialog').close();clean($('metadata-form'));};$('metadata-dialog').addEventListener('cancel',()=>clean($('metadata-form')));
-  $('metadata-form').onsubmit=e=>{e.preventDefault();run(e.submitter||e.currentTarget.querySelector('[type=submit]'),async()=>{const form=e.currentTarget;await api('/api/models/edit',{id:editingModel.id,label:form.elements.label.value,source:form.elements.source.value});clean(form);$('metadata-dialog').close();await loadModels();notify('模型备注已保存');});};
   function renderWorkflows(){
     const schema=settings.schema;
     for(const [key,p] of Object.entries(schema.profiles)){const id='workflow-'+key;if(dirty.has(id))continue;const form=el('form',undefined,'workflow-row');form.id=id;const heading=el('div',undefined,'section-heading');heading.append(el('h2',p.label),el('span','已接入','badge'));form.append(heading);const body=el('div',undefined,'workflow-body');body.hidden=true;form.append(body);if(p.fields.length){const toggle=el('button','调整参数');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',id+'-body');body.id=id+'-body';toggle.onclick=()=>{body.hidden=!body.hidden;toggle.textContent=body.hidden?'调整参数':'收起';toggle.setAttribute('aria-expanded',String(!body.hidden));};heading.append(toggle);}const fields=el('div',undefined,'fields');
-      for(const name of p.fields){const f=schema.fields[name],wrap=el('div'),label=el('label',f.label),input=el(f.choices?'select':'input');input.name=name;input.id=id+'-'+name;label.htmlFor=input.id;const value=p.defaults?.[name]??f.default;if(f.choices){for(const v of f.choices)input.append(new Option(String(v),v));input.value=value;}else if(f.type==='boolean'){input.type='checkbox';input.checked=value;label.className='check';}else{input.type='number';input.min=f.min;input.max=f.max;input.step=f.step;input.value=value;input.required=true;}label.append(input);wrap.append(label,el('p',f.help));fields.append(wrap);}
+      for(const name of p.fields){const f=schema.fields[name],wrap=el('div'),label=el('label',f.label);
+        const value=p.defaults?.[name]??f.default;
+        const input=window.LuminaUI.workflowInput(id+'-'+name,f,value);
+        input.name=name;
+        label.htmlFor=input.id;
+        if(input.type==='checkbox')label.className='check';
+        if(input.type==='number')input.required=true;
+        label.append(input);wrap.append(label,el('p',f.help));fields.append(wrap);}
       body.append(fields);
       if(!p.fields.length)heading.append(el('span','参数在工作台调整','muted'));
       else{const actions=el('div',undefined,'form-actions'),reset=el('button','填入推荐值'),save=el('button','保存默认参数','primary');reset.type='button';save.type='submit';reset.onclick=()=>{for(const name of p.fields){const input=form.elements[name];if(input.type==='checkbox')input.checked=schema.fields[name].default;else input.value=schema.fields[name].default;}dirty.add(id);notify('已填入推荐值，保存后生效');};actions.append(reset,save);body.append(el('p','保存后用于新打开的工作台；当前工作台可通过「恢复当前工作流默认设置」应用。','muted'),actions);form.onsubmit=e=>{e.preventDefault();run(save,async()=>{const values=Object.fromEntries(p.fields.map(name=>[name,form.elements[name].type==='checkbox'?form.elements[name].checked:Number(form.elements[name].value)]));settings=await api('/api/settings',{workflow:key,values});clean(form);notify('工作流默认参数已保存');});};}
@@ -89,7 +99,7 @@
         if(m.id!==peState.default_id&&m.available){const b=el('button','设为默认');b.onclick=()=>run(b,async()=>{peState=await api('/api/pe-models',{action:'default',id:m.id});renderPE();});actions.append(b);}
         if(kind==='cloud'){const edit=el('button','编辑');edit.onclick=()=>openPE(m);actions.append(edit);}
         else{const test=el('button','测试');test.onclick=()=>run(test,async()=>{notify('正在加载本地模型，请稍候…');await api('/api/pe-models/test',{id:m.id});notify('本地模型测试通过');});const pair=el('button',m.vision?'更换视觉文件':'添加视觉文件');pair.onclick=()=>{importTarget=m.id;$('local-upload').click();};actions.append(pair,test);}
-        const remove=el('button','移除');remove.onclick=()=>{if(!confirm('移除此模型配置？'+(kind==='local'?'模型文件会保留。':'')))return;run(remove,async()=>{peState=await api('/api/pe-models',{action:'remove',id:m.id});renderPE();notify('模型配置已移除');});};actions.append(remove);row.append(actions);host.append(row);
+        const remove=el('button','移除');remove.onclick=async()=>{if(!await window.LuminaUI.confirmAction('移除此模型配置？'+(kind==='local'?'模型文件会保留。':''),remove,'移除'))return;run(remove,async()=>{peState=await api('/api/pe-models',{action:'remove',id:m.id});renderPE();notify('模型配置已移除');});};actions.append(remove);row.append(actions);host.append(row);
       }
     }
   }
@@ -141,9 +151,10 @@
     xhr.onerror=()=>{$('import-status').textContent='连接中断，导入未完成，请重试。';};xhr.onloadend=()=>{importing=false;$('local-drop').disabled=false;$('import-progress').hidden=true;$('local-upload').value='';};xhr.send(form);
   }
   $('local-drop').onclick=()=>{importTarget='';$('local-upload').click();};$('local-upload').onchange=e=>importFiles(e.target.files);
-  for(const event of ['dragover','dragenter'])$('local-drop').addEventListener(event,e=>{e.preventDefault();$('local-drop').classList.add('dragging');});
-  $('local-drop').addEventListener('dragleave',()=>$('local-drop').classList.remove('dragging'));
-  $('local-drop').addEventListener('drop',e=>{e.preventDefault();$('local-drop').classList.remove('dragging');importTarget='';importFiles(e.dataTransfer.files);});
+  window.LuminaUI.bindDropZone($('local-drop'), {
+    activeClass: 'dragging', ready: () => !importing,
+    receive: data => { importTarget=''; importFiles(data.files); },
+  });
 
   $('refresh').onclick=()=>run($('refresh'),refresh);
   // Only download progress needs polling. Leave unsaved forms intact.

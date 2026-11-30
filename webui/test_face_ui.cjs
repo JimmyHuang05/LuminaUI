@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync('webui/app.js','utf8');
+const source=fs.readFileSync(__dirname+'/../frontend/workbench/generation.js','utf8');
 const policyCode=source.slice(source.indexOf('function editTaskPolicy('),source.indexOf('function closeEditor('));
 const limitCode=source.slice(source.indexOf('function extraReferenceLimit('),source.indexOf('function renderReferences('));
 const uploadCode=source.slice(source.indexOf('async function upload('),source.indexOf('// One drop path'));

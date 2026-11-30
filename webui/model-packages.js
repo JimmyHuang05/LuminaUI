@@ -11,11 +11,11 @@ window.renderModelPackages = function(container, packages, files, query, install
     const total = parts.reduce((sum, part) => sum + part.bytes, 0);
     const received = parts.reduce((sum, part) => sum + (part.installed ? part.bytes : part.download?.received || 0), 0);
     const row = document.createElement('section');
-    row.style.cssText = 'padding:12px 8px;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 15%,transparent)';
+    row.className = 'model-package';
     const title = document.createElement('strong');
     title.textContent = pack.label;
     const detail = document.createElement('p');
-    detail.className = 'help';
+    detail.className = 'package-detail';
     detail.textContent = failed ? failed.download.error : active ? '正在下载 · ' + Math.floor(received / total * 100) + '%' :
       missing.length ? '需要下载 ' + missing.length + ' 个组件 · ' + (bytes / 1e9).toFixed(1) + ' GB' : '全部组件已安装';
     const button = document.createElement('button');
@@ -27,7 +27,17 @@ window.renderModelPackages = function(container, packages, files, query, install
       try { await install(pack.id); }
       catch (error) { detail.textContent = error.message; button.disabled = false; }
     };
-    row.append(title, detail, button);
+    row.append(title);
+    if (missing.length) {
+      button.className = 'secondary';
+      row.append(detail, button);
+    } else {
+      const status = document.createElement('span');
+      status.className = 'package-status';
+      status.textContent = '已安装';
+      status.title = '全部组件已安装';
+      row.append(status);
+    }
     container.append(row);
   }
 };

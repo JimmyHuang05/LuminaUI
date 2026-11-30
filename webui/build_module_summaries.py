@@ -47,7 +47,7 @@ def main():
     if '<script id="prompt-module-summaries">' in html:
         html = re.sub(r'<script id="prompt-module-summaries">.*?</script>', lambda _: block, html, flags=re.S)
     else:
-        html = html.replace('<style id="module-prompt-cards">', block + '\n<style id="module-prompt-cards">')
+        html = html.replace("</head>", block + "\n</head>", 1)
     path.write_text(html, encoding='utf-8')
     print(f'{len(rows)} prompts, {count} modules, {len(cache)} unique summaries; max {max(map(len,cache.values()))} characters; originals unchanged.')
 

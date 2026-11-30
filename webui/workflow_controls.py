@@ -20,6 +20,8 @@ def resolve(body, use_saved=True):
     supplied = body.get('workflow_settings', {})
     if not isinstance(supplied, dict):
         raise ValueError('工作流参数格式错误')
+    if key == 'moss_sft' and 'moss_prompt_upsampler' in supplied:
+        supplied = {name: value for name, value in supplied.items() if name != 'moss_prompt_upsampler'}
     allowed = SCHEMA['profiles'][key]['fields']
     saved = {}
     if use_saved:

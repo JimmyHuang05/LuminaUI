@@ -14,7 +14,7 @@ function createShell({title='LuminaUI',partition,preview=false,loadTab}={}){
     titleBarStyle:'hidden',titleBarOverlay:{color:'#171717',symbolColor:'#aaa',height:TAB_HEIGHT-1},autoHideMenuBar:true,
     webPreferences:{preload:path.join(__dirname,'titlebar-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
   const file=path.join(__dirname,'data',preview?'sections-preview.json':'sections.json');
-  const sections=[{id:'home',name:'首页',route:'/',page:'home.html'},{id:'workbench',name:'工作台',route:'/workbench',page:'index.html'},{id:'resources',name:'资源库',route:'/resources',page:'resources.html'},{id:'pe-chat',name:'LuminaGPT',route:'/pe-chat',page:'pe-chat.html'},{id:'settings',name:'设置',route:'/settings',page:'settings.html',utility:true}];
+  const sections=[{id:'home',name:'首页',route:'/',page:'home.html'},{id:'workbench',name:'工作台',route:'/workbench',page:'index.html'},{id:'resources',name:'资源库',route:'/resources',page:'resources.html'},{id:'image-reader',name:'图片反推',route:'/image-reader',page:'image-reader.html'},{id:'settings',name:'设置',route:'/settings',page:'settings.html',utility:true}];
   // Every launch begins on the welcome page; loaded sections retain state during the session.
   const saved={active:'home'};
   const entry={win,preview,tabs:[],active:saved.active,view:null};
@@ -52,7 +52,6 @@ function createShell({title='LuminaUI',partition,preview=false,loadTab}={}){
   win.on('closed',()=>clearTimeout(statusTimer));
   Object.assign(entry,{activate,sync,persist,globalAction});
   win.openSection=url=>{
-    const legacy=new URL(url);if(legacy.pathname==='/image-reader'||legacy.pathname.endsWith('/image-reader.html')){legacy.pathname=preview?legacy.pathname.replace('image-reader.html','pe-chat.html'):'/pe-chat';legacy.searchParams.set('mode','image');url=legacy.href;}
     const parsed=new URL(url);if(parsed.pathname==='/generated'||parsed.pathname.endsWith('/generated.html')){parsed.pathname=preview?parsed.pathname.replace('generated.html','resources.html'):'/resources';parsed.searchParams.set('view','output');url=parsed.href;}const tab=entry.tabs.find(t=>preview?parsed.pathname.endsWith('/'+t.page):t.route===parsed.pathname)||entry.tabs.find(t=>t.id==='workbench');
     activate(tab.id,parsed.search||parsed.hash?url:undefined);
   };

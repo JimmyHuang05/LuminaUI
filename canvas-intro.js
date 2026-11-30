@@ -11,7 +11,7 @@
   const caption = art.querySelector('figcaption');
 
   const features = [
-    ['生成图像','写下画面描述，选择画幅，用 Qwen-Image-2.1 生成图像。','glass-study.jpg','玻璃习作 · 本地生成样张'],
+    ['生成图像','写下画面描述，选择画幅，用 Moody Moss Mix V6 生成图像。','glass-study.jpg','玻璃习作 · 本地生成样张'],
     ['调整参数','在工作台调整种子、采样步数和画幅，尝试同一描述的不同版本。','index.png','LuminaUI 工作台'],
     ['收藏提示词','把常用描述收进提示词库，下次构图时可以再次使用。','resources.png','LuminaUI 提示词库']
   ];
@@ -72,7 +72,7 @@
   const rows = [...document.querySelectorAll('#resources li')];
   const components = [
     ['运行环境','Python、PyTorch 与 ComfyUI','2.1 GB'],
-    ['生成模型','主模型、文本编码器与 VAE','17.3 GB'],
+    ['生成模型','主模型、文本编码器与 VAE','15.1 GB'],
     ['文生图工作流','随 LuminaUI 提供','已安装']
   ];
   rows.forEach((row,i) => {
@@ -91,7 +91,7 @@
   for (const [mode,label] of [['light','浅色'],['dark','深色'],['system','跟随系统']]) {
     const option = document.createElement('label');
     option.innerHTML = '<input type="radio" name="appearance" value="'+mode+'"><i aria-hidden="true"><b></b></i><span>'+label+'</span>';
-    option.firstChild.checked = mode === 'dark';
+    option.firstChild.checked = mode === 'light';
     appearance.append(option);
   }
   document.getElementById('notice').before(appearance);

@@ -9,10 +9,6 @@ $archiveHash = '6a5255c7ec01fdc54bdbd8e4507073cf6acda2fbeea74ae1829a50681af5fac6
 $archiveSize = 2085169944
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
-if (!$PrepareOnly -and !$NoBrowser -and !(Test-Path "$runtime/intro-complete")) {
-    & "$root/First-Run.ps1"
-    return
-}
 function Set-Phase([string]$Name) {
     [IO.File]::WriteAllText("$runtime/prepare-phase", $Name, $utf8)
 }
@@ -58,7 +54,7 @@ try {
 } catch [IO.IOException] {
     try { $info = Invoke-RestMethod 'http://127.0.0.1:18290/api/config' -TimeoutSec 2 } catch { $info = $null }
     if ($info.edition -eq 'qwen21' -and !$PrepareOnly -and !$NoBrowser) { Start-Process 'http://127.0.0.1:18290/' }
-    else { Write-Host 'LuminaUI is already preparing or running. Check its first launch window.' }
+    else { Write-Host 'LuminaUI Lite is already preparing or running.' }
     exit 0
 }
 try {
@@ -78,17 +74,18 @@ try {
     Set-Phase 'cuda'
     & $python -s -c "import torch; assert torch.cuda.is_available(), 'CUDA unavailable. Check the NVIDIA driver.'; print(torch.cuda.get_device_name())"
     if ($LASTEXITCODE -ne 0) { throw 'CUDA runtime check failed.' }
-    & $python -s -c 'import aiohttp, PIL, numpy, psutil, safetensors, scipy'
+    & $python -s -c 'import aiohttp, PIL, numpy, psutil, safetensors, scipy, omegaconf, diffusers, peft, rotary_embedding_torch, cv2, gguf, matplotlib'
     if ($LASTEXITCODE -ne 0) {
         & $python -s -m pip install -r "$root/requirements.txt"
         if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
     }
-    $manifest = Get-Content -LiteralPath "$root/workflows/qwen21_model_manifest.json" -Raw | ConvertFrom-Json
+    $manifest = Get-Content -LiteralPath "$root/workflows/moss_model_manifest.json" -Raw | ConvertFrom-Json
     foreach ($model in $manifest) {
         $path = $model.file.Replace('\','/')
         $relative = $path.Substring('ComfyUI/models/'.Length)
         Set-Phase $relative
-        Get-VerifiedFile "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/$($model.revision)/$relative" (Join-Path $root $path) $model.bytes $model.sha256
+        $weight = Get-Item -LiteralPath (Join-Path $root $path) -ErrorAction Stop
+        if ($weight.Length -ne $model.bytes) { throw "Incomplete Moss weight: $relative" }
     }
     if (!$PrepareOnly) {
         Set-Phase 'engine'

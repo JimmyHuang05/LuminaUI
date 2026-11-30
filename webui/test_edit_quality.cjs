@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync('webui/app.js','utf8');
+const source=fs.readFileSync(__dirname+'/../frontend/workbench/generation.js','utf8');
 const fields=new Proxy({}, {get(target,key){return target[key]??=( {value:'',checked:false,hidden:false,oninput(){},dispatchEvent(){}} );}});
 const context={mode:'03_image_edit',$:id=>fields[id],document:{getElementById:id=>fields[id]},updateQuality(){},
   jobs:[],selected:'history',change(id){context.mode=id;},select(){},renderReferences(){},renderImageReferences(){},

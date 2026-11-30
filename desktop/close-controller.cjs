@@ -19,7 +19,7 @@ function createCloseController({win,app,showDialog,read,write,ensureTray,getActi
     const activity=await getActivity();
     if(activity===null||activity>0){
       restore();
-      const result=await showDialog(win,{type:'warning',message:activity===null?'无法确认生成任务状态':`还有 ${activity} 个生成任务`,detail:'退出桌面界面后，已提交的生成任务仍会在后台继续。未保存的编辑会丢失。\n确定退出软件吗？',buttons:['取消','退出软件'],cancelId:0,defaultId:0,primaryId:1,danger:true});
+      const result=await showDialog(win,{type:'warning',message:activity===null?'无法确认生成任务状态':`还有 ${activity} 个生成任务`,detail:'退出桌面界面后，已提交的生成任务仍会在后台继续。未保存的编辑会丢失。\n确定退出软件吗？',buttons:['取消','确认'],cancelId:0,defaultId:0,primaryId:1,danger:true});
       if(result.response!==1)return;
     }
     if(win.isDestroyed())return;

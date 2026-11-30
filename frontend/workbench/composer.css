@@ -1,0 +1,402 @@
+/* One editor surface: a focused workbench dialog or an edge-to-edge page. */
+.prompt-composer-dialog {
+  width: min(1080px, calc(100vw - 48px));
+  height: min(800px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  background: var(--day-canvas, #171717);
+  border: 1px solid var(--day-line, #ffffff1c);
+  border-radius: 12px;
+  box-shadow: 0 16px 64px #0002;
+}
+.prompt-composer-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+.reader-import .prompt-composer-dialog.composer-fullscreen {
+  inset: 0;
+  transform: none;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.prompt-composer-dialog .prompt-details-heading {
+  min-height: 54px;
+  padding: 0 20px;
+  gap: 16px;
+  border-bottom: 1px solid var(--day-line, #ffffff0d);
+  background: var(--day-canvas, #171717);
+}
+.prompt-composer-dialog .prompt-details-heading h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--day-ink, #d9d9d9);
+  white-space: nowrap;
+}
+.prompt-composer-dialog .composer-source-label {
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--day-line, #ffffff15);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--day-secondary, #808080);
+}
+.prompt-composer-dialog .composer-autosave-status {
+  font-size: 11px;
+  color: var(--day-secondary, #868686);
+  max-width: 36%;
+  line-height: 1.5;
+}
+.prompt-composer-dialog .composer-autosave-status.has-notice {
+  color: #e5aaa8;
+}
+.prompt-composer-dialog .prompt-details-heading .reader-draft-save {
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--day-action, #dddddd);
+  color: var(--day-secondary, #222222);
+  padding: 0 16px;
+  font-size: 12px;
+}
+.prompt-composer-dialog .reader-draft-save:hover:not(:disabled) {
+  background: var(--day-action, #efefef);
+}
+.prompt-composer-dialog
+  .prompt-details-heading
+  button[aria-label="关闭提示词编辑"] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--day-secondary, #959595);
+}
+.prompt-composer-dialog
+  .prompt-details-heading
+  button[aria-label="关闭提示词编辑"]:hover {
+  background: #ffffff09;
+  color: var(--day-ink, #eee);
+}
+.prompt-composer-dialog .composer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 26%, 300px);
+  overflow: hidden;
+}
+.prompt-composer-dialog .composer-editor {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  padding: 18px 22px;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+.prompt-composer-dialog .composer-document-heading {
+  min-width: 0;
+  padding-bottom: 8px;
+}
+.prompt-composer-dialog .composer-document-heading label,
+.prompt-composer-dialog .composer-meta > label,
+.prompt-composer-dialog .composer-rating-field > label {
+  display: block;
+  margin: 0;
+  color: var(--day-secondary);
+  font: 500 var(--ui-caption)/1.5 var(--ui-font);
+}
+.prompt-composer-dialog .composer-document-heading .draft-title {
+  display: block;
+  width: 100%;
+  margin: 5px 0 0;
+}
+.prompt-composer-dialog .composer-body-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font: 500 var(--ui-caption)/1.5 var(--ui-font);
+  color: var(--day-secondary);
+}
+.prompt-composer-dialog .composer-editor-modes [data-slot=tabs-list] {
+  width: auto;
+  height: 30px;
+}
+.prompt-composer-dialog .composer-editor > .composer-raw-editor {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.prompt-composer-dialog .composer-editor .draft-preview {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  resize: none;
+  border: 0;
+  background: transparent;
+  color: var(--day-ink, #cecece);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+.prompt-composer-dialog .composer-editor > [hidden] {
+  display: none !important;
+}
+.prompt-composer-dialog .composer-editor > .prompt-section-editor {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding: 14px 12px 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #3b3b3b transparent;
+}
+.prompt-composer-dialog .prompt-section-plain .prompt-section-field {
+  padding: 18px 0 !important;
+  border-bottom-color: var(--day-line, #ffffff0b) !important;
+}
+.prompt-composer-dialog .prompt-section-plain .module-card-top {
+  margin-bottom: 8px !important;
+}
+.prompt-composer-dialog
+  .prompt-section-plain
+  .module-card-top
+  > span:first-child {
+  font-size: 11px;
+  color: var(--day-secondary, #989898);
+}
+.prompt-composer-dialog .prompt-section-plain .prompt-section-field textarea {
+  font-size: 13px !important;
+  line-height: 1.95 !important;
+  color: var(--day-ink, #cecece) !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-overflow: clip;
+}
+.prompt-composer-dialog .composer-editor > .composer-chat {
+  padding-top: 14px;
+}
+.prompt-composer-dialog .composer-input-box {
+  border: 1px solid var(--day-line, #ffffff16);
+  border-radius: 12px;
+  background: var(--day-surface, #212121);
+  box-shadow: none;
+}
+.prompt-composer-dialog .composer-input-box:focus-within {
+  border-color: var(--day-line, #ffffff30);
+}
+.prompt-composer-dialog .composer-input-box::after {
+  display: none;
+}
+.prompt-composer-dialog .composer-input-box > textarea {
+  height: 56px;
+  min-height: 56px;
+  max-height: 160px;
+  padding: 14px 44px 6px 16px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.prompt-composer-dialog .composer-input-box > textarea::placeholder {
+  color: var(--day-secondary, #808080);
+}
+.prompt-composer-dialog .composer-input-box.is-expanded > textarea {
+  height: clamp(120px, 26dvh, 260px);
+  max-height: none;
+}
+.prompt-composer-dialog .composer-input-expand {
+  opacity: 0.65;
+}
+.prompt-composer-dialog .composer-input-bar {
+  padding: 4px 10px 9px;
+}
+.prompt-composer-dialog .composer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 0;
+  border-left: 1px solid var(--day-line);
+  background: var(--day-canvas);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.prompt-composer-dialog .composer-meta > * { flex: none; }
+.prompt-composer-dialog .composer-meta .composer-meta-heading {
+  margin: 0;
+  font: 600 var(--ui-body)/1.4 var(--ui-font);
+  color: var(--day-ink);
+  letter-spacing: normal;
+}
+.prompt-composer-dialog .composer-meta > .composer-source {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.prompt-composer-dialog .composer-meta .prompt-cover-editor { margin: 0; gap: 0; }
+.prompt-composer-dialog .composer-meta .prompt-cover {
+  height: auto;
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px dashed var(--day-line-strong);
+}
+.prompt-composer-dialog .composer-meta .prompt-cover img { object-fit: contain; }
+.prompt-composer-dialog .composer-meta .prompt-cover-editor-preview > .prompt-cover-editor-actions {
+  position: static;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 6px 0 0;
+  opacity: 1;
+  pointer-events: auto;
+  background: transparent;
+}
+.prompt-composer-dialog .composer-meta .prompt-cover-editor-preview > .prompt-cover-editor-actions button {
+  width: auto;
+  min-height: 28px;
+  height: auto;
+  padding: 4px 7px;
+  color: var(--day-ink);
+  background: transparent;
+  border: 0;
+  font: 400 var(--ui-caption)/1.5 var(--ui-font);
+  backdrop-filter: none;
+}
+.prompt-composer-dialog .composer-meta .prompt-cover-editor-content { display: block; }
+.prompt-composer-dialog .prompt-cover-editor-content > b,
+.prompt-composer-dialog .prompt-cover-editor-content [role=status]:empty { display: none; }
+.prompt-composer-dialog .composer-rating-field [data-ui-select] { margin-top: 5px; }
+.prompt-composer-dialog .composer-meta :is(input, textarea) { margin: 5px 0 0; }
+.prompt-composer-dialog .composer-meta .composer-card-summary textarea { margin-top: 5px; }
+@media (max-width: 800px) {
+  .prompt-composer-dialog {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
+  }
+  .prompt-composer-dialog .composer-columns {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+  .prompt-composer-dialog .composer-editor {
+    padding: 16px;
+  }
+  .prompt-composer-dialog .composer-meta {
+    padding: 16px;
+  }
+  .prompt-composer-dialog .prompt-details-heading {
+    padding-inline: 20px;
+    gap: 10px;
+  }
+  .prompt-composer-dialog .composer-source-label {
+    display: none;
+  }
+
+}
+@media (max-width: 600px) {
+  .prompt-composer-dialog .composer-columns {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .prompt-composer-dialog .composer-editor {
+    min-height: 520px;
+    height: 75dvh;
+    flex: 0 0 auto;
+  }
+  .prompt-composer-dialog .composer-meta {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--day-line, #ffffff0e);
+  }
+  .prompt-composer-dialog .composer-autosave-status {
+    max-width: 80px;
+    font-size: 10px;
+  }
+  .prompt-composer-dialog .prompt-details-heading {
+    min-height: 48px;
+    padding-inline: 14px;
+  }
+  .prompt-composer-dialog .prompt-details-heading .reader-draft-save {
+    padding-inline: 10px;
+  }
+}
+
+/* Native draft nodes carry the shared Input and Textarea recipes. Only their
+   usable editing area differs from a single-line inspector parameter. */
+body[data-lumina-page] .prompt-composer-dialog .prompt-creator .composer-inset-field {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--day-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--day-secondary);
+  font: 500 var(--ui-caption)/1.4 var(--ui-font);
+  cursor: text;
+}
+.prompt-composer-dialog .composer-inset-field:focus-within {
+  outline: 1px solid var(--ui-ring);
+  outline-offset: -1px;
+}
+body[data-lumina-page] .prompt-composer-dialog .composer-inset-field :is(input[data-slot=input],textarea[data-slot=textarea],[data-slot=select-trigger]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--day-ink);
+  font: 400 var(--ui-control)/1.6 var(--ui-font);
+  letter-spacing: normal;
+}
+.prompt-composer-dialog .composer-inset-field [data-ui-select] { margin: 0; }
+body[data-lumina-page] .prompt-composer-dialog .composer-input-box {
+  background: transparent;
+  border-color: var(--day-line);
+  border-radius: 6px;
+}
+body[data-lumina-page] .prompt-composer-dialog .composer-input-box > textarea {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 10px 42px 6px 12px;
+  font: 400 var(--ui-control)/1.6 var(--ui-font);
+}
+.prompt-composer-dialog .composer-input-box:focus-within { outline: 1px solid var(--ui-ring); }
+body[data-lumina-page] .prompt-composer-dialog .composer-input-box > textarea:focus-visible { outline: none; }
+.prompt-composer-dialog .composer-meta .prompt-cover-editor-preview { overflow: visible; }
+@media (max-height: 520px) and (min-width: 601px) {
+  .prompt-composer-dialog .composer-editor { overflow-y: auto; grid-template-rows: auto minmax(120px,1fr) auto; }
+}
+
+.composer-prompt-fields {
+  display:grid; grid-template-rows:minmax(96px,2fr) minmax(70px,1fr);
+  gap:12px; min-height:0; overflow:auto;
+}
+.composer-prompt-fields label {
+  display:grid; grid-template-rows:auto minmax(0,1fr); gap:5px;
+  margin:0; min-height:0; font:500 var(--ui-caption)/1.5 var(--ui-font);
+  color:var(--day-secondary);
+}
+.prompt-composer-dialog .composer-prompt-fields :is(.draft-preview,.draft-negative) {
+  width:100%; height:100%; min-height:0; max-height:none; margin:0; resize:none;
+}

@@ -1,0 +1,638 @@
+@import "../webui/dialog-system.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/ui";
+@source "./navigation.tsx";
+@source "./select-control.tsx";
+@source "./workbench-menus.tsx";
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-foreground);
+  --color-popover: var(--ui-card);
+  --color-popover-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: #25231e;
+  --color-secondary: var(--ui-muted);
+  --color-secondary-foreground: var(--ui-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-text);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-text);
+  --color-input: var(--ui-input);
+  --color-border: var(--ui-border);
+  --color-ring: var(--ui-ring);
+  --color-destructive: #d22d3c;
+}
+:root {
+  --ui-background: #171717;
+  --ui-card: #242424;
+  --ui-foreground: #fafafa;
+  --ui-muted: #303030;
+  --ui-muted-text: #adadad;
+  --ui-border: #424242;
+  --ui-input: #565656;
+  --ui-primary: #f5bd48;
+  --ui-accent: #44351c;
+  --ui-accent-text: #ffdf94;
+  --ui-ring: #d89e30;
+}
+.ui-native-select,
+.comfy-select[hidden],
+[data-slot][hidden] {
+  display: none !important;
+}
+.comfy-select {
+  min-width: 0;
+}
+body [data-ui-select] button[data-slot="select-trigger"] {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ui-card);
+  border: 1px solid var(--ui-input);
+  color: var(--ui-foreground);
+  border-radius: 6px;
+  gap: 8px;
+  padding-inline: 10px;
+  font: inherit;
+  font-size: 13px;
+}
+body [data-slot="select-trigger"]::after {
+  display: none;
+}
+body [data-slot="select-value"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+body [data-radix-popper-content-wrapper] {
+  z-index: 120 !important;
+}
+body :is([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
+  color: var(--ui-foreground);
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #0002;
+  font:
+    13px/1.5 system-ui,
+    sans-serif;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+}
+body [data-slot="select-content"] {
+  min-width: min(var(--radix-select-trigger-width), calc(100vw - 16px));
+}
+body :is([data-slot="select-item"], [data-slot="dropdown-menu-item"]) {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+body
+  :is(
+    [data-slot="select-item"],
+    [data-slot="dropdown-menu-item"]
+  )[data-highlighted] {
+  background: var(--ui-accent);
+  color: var(--ui-accent-text);
+}
+body [data-slot="select-item"][data-state="checked"] {
+  color: var(--ui-accent-text);
+  font-weight: 600;
+}
+body [data-slot="select-item"] [data-slot="badge"] {
+  margin-left: 4px;
+}
+body .toolbar-menu-host {
+  display: inline-flex;
+  align-items: center;
+}
+body .toolbar-menu-host button {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  height: 30px;
+  min-width: 24px;
+  padding: 0 4px;
+}
+body .toolbar-menu-host button svg {
+  width: 14px;
+  height: 14px;
+}
+body [data-slot="tabs-list"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--ui-muted);
+  border-radius: 7px;
+}
+body [data-slot="tabs-list"] button[data-slot="tabs-trigger"] {
+  color: var(--ui-muted-text);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 4px 12px;
+}
+html body[data-lumina-page] [data-slot="tabs-list"] button[data-state="active"] {
+  background: var(--ui-card);
+  color: var(--ui-foreground);
+  box-shadow: 0 1px 3px #0002;
+}
+body .shortcuts .home-shortcut {
+  padding: 0;
+  gap: 0;
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+body .shortcuts .home-shortcut a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  padding: 8px 10px;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-foreground);
+}
+body .shortcuts .home-shortcut a:hover {
+  background: var(--ui-muted);
+}
+body .home-shortcut span {
+  min-width: 0;
+}
+body .home-shortcut small {
+  font-size: 11px;
+  display: block;
+  white-space: normal;
+}
+body .home-shortcut svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+body .home-shortcut svg:last-child {
+  margin-left: auto;
+  width: 13px;
+  color: var(--ui-muted-text);
+}
+body [data-slot]:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  body [data-ui-select] button[data-slot="select-trigger"],
+  body [data-slot="select-item"] {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  [data-slot]:focus-visible,
+  [data-highlighted] {
+    outline: 2px solid Highlight;
+  }
+}
+
+body #prompts-drawer .resource-tabs > [data-slot="tabs"],
+body #prompts-drawer .resource-tabs [data-slot="tabs-list"] {
+  width: 100%;
+}
+body #prompts-drawer .resource-tabs [data-slot="tabs-list"] {
+  height: auto;
+  padding: 0;
+}
+body #prompts-drawer .resource-tabs [data-slot="tabs-trigger"] {
+  flex: 1;
+  min-width: 0;
+}
+@media (min-width: 651px) {
+  body .studio-sidebar {
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  body .studio-sidebar .recent-panel {
+    flex-shrink: 0;
+  }
+}
+
+:root {
+  --ui-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --ui-caption: 12px;
+  --ui-control: 13px;
+  --ui-body: 14px;
+  --ui-heading: 18px;
+}
+body[data-lumina-page] { font-family:var(--ui-font); }
+body[data-lumina-page] :is([data-slot="button"],[data-slot="select-trigger"],[data-slot="select-item"],[data-slot="tabs-trigger"]) {
+  font-family:var(--ui-font); font-size:var(--ui-control); line-height:1.45;
+}
+body[data-lumina-page] [data-slot="textarea"] { font-size:var(--ui-body); line-height:1.7; }
+body[data-lumina-page=workbench] #simple-title { font-size:var(--ui-heading); }
+body[data-lumina-page] .home-shortcut small { font-size:var(--ui-caption); }
+@media (max-width:650px) {
+  body.studio-page[data-studio-page=reader] .studio-tools {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:8px;
+  }
+  body.studio-page[data-studio-page=reader] .studio-tools :is(.controls,.model-row,.comfy-select,#recognize) {
+    width:100%; min-width:0; max-width:100%;
+  }
+}
+@media (max-height:420px) {
+  body[data-lumina-page=workbench] .sidebar { overflow-y:auto; scrollbar-width:thin; }
+  body[data-lumina-page] [data-slot=alert-dialog-content] { max-height:calc(100dvh - 24px); overflow:auto; }
+}
+
+html body[data-lumina-page] :is(input,textarea,button,select,[data-slot]) { font-family:var(--ui-font); }
+html body[data-lumina-page] :is([data-slot=button],[data-slot=select-trigger],[data-slot=tabs-trigger]) { font-size:var(--ui-control); font-weight:400; }
+html body[data-lumina-page] textarea[data-slot=textarea] { font-size:var(--ui-body); font-weight:400; }
+html body[data-lumina-page] #simple-title { font-size:var(--ui-heading); font-weight:600; }
+body[data-lumina-page] :is(input[type=number],progress,output,.statusline,.hardware-stat) { font-variant-numeric:tabular-nums; }
+
+html body[data-lumina-page] :is(.primary,#submit)[data-slot=button] { font-weight:500; }
+
+/* The icon, text and optional filter share one field and focus indicator. */
+html body[data-lumina-page] [data-slot=search-field] {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:8px;
+  padding-inline:10px;
+  border:1px solid var(--day-line);
+  border-radius:6px;
+}
+html body[data-lumina-page] [data-slot=search-field]:has(input:focus-visible) {
+  outline:2px solid var(--ui-ring);
+  outline-offset:1px;
+}
+html body[data-lumina-page] [data-slot=search-field] > input[data-slot=input] {
+  flex:1 1 0;
+  width:0;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  outline:none;
+  box-shadow:none;
+  font-size:var(--ui-control);
+}
+html body[data-lumina-page] [data-slot=search-field] > svg {
+  flex:0 0 16px;
+  width:16px;
+  height:16px;
+}
+
+/* Keep model filters on the same control baseline as the search and folder action. */
+body[data-lumina-page=settings] #models .toolbar {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+}
+body[data-lumina-page=settings] #models .toolbar :is(input,button) {
+  height:36px;
+  min-height:36px;
+  margin:0;
+}
+body[data-lumina-page=settings] #storage-form .location-row {
+  align-items:flex-end;
+}
+@media (max-width:1100px) {
+  body[data-lumina-page=settings] #models .toolbar {
+    grid-template-columns:repeat(2,minmax(0,1fr)) auto;
+  }
+  #models .toolbar #model-search { grid-column:1/-1; }
+  #models .toolbar [data-ui-select] { width:100%; min-width:0; }
+}
+@media (max-width:700px) {
+  body[data-lumina-page=settings] #models .toolbar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #models .toolbar > button { grid-column:1/-1; }
+  #models .model-row { grid-template-columns:minmax(0,1fr); gap:8px; }
+  #models .model-row .row-actions { max-width:none; }
+  #storage-form .location-row { flex-direction:column; gap:8px; }
+  #storage-form .location-row > div { width:100%; }
+}
+
+/* Package names and their status share the same text and spacing on both surfaces. */
+body[data-lumina-page] :is(#model-list,#models-drawer) .model-package {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:6px 12px;
+  padding:12px 14px;
+}
+body[data-lumina-page] .model-package > strong {
+  min-width:0;
+  font:600 var(--ui-control)/1.5 var(--ui-font);
+  overflow-wrap:anywhere;
+}
+body[data-lumina-page] .model-package > .package-status {
+  justify-self:end;
+  padding:2px 7px;
+  font:400 var(--ui-caption)/1.5 var(--ui-font);
+  white-space:nowrap;
+}
+body[data-lumina-page] .model-package > .package-detail,
+body[data-lumina-page] .model-package > button {
+  grid-column:1/-1;
+}
+body[data-lumina-page] .model-package > button { justify-self:start; }
+
+body[data-lumina-page=settings] button.local-drop {
+  height:auto;
+  white-space:normal;
+  text-align:center;
+}
+body[data-lumina-page=settings] .local-drop > span {
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+/* Informational form copy is omitted in Lite. Live feedback and values stay visible. */
+body[data-lumina-page=workbench] #form .help:not(#region-state,#enhance-status,#redraw-creativity-help,#memory-info,[role=status],[role=alert]),
+body[data-lumina-page=workbench] #simple-intro,
+body[data-lumina-page=settings] :is(#page-description,.settings-nav > small,.section-heading > div > p:not([id])),
+body.studio-page .intro-note {
+  display:none;
+}
+
+/* Parameter cards use a larger section title and group each caption with its control. */
+body[data-lumina-page=workbench] #form .output-settings .output-heading {
+  font-size:15px;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--ui-foreground);
+  margin:0 0 16px;
+}
+body[data-lumina-page=workbench] #form .output-settings .field > label:not(.workflow-control-check) {
+  display:block;
+  margin:0 0 4px;
+  font-size:var(--ui-caption);
+  line-height:1.4;
+  font-weight:400;
+  color:var(--ui-muted-text);
+}
+body[data-lumina-page=workbench] #form .output-settings :is(.sampling-fields,.output-settings-grid) {
+  row-gap:16px;
+}
+body[data-lumina-page=workbench] #form .sampling-fields > button.secondary {
+  justify-self:end;
+  width:auto;
+  min-height:28px;
+  height:auto;
+  padding:4px 8px;
+  font-size:var(--ui-caption);
+  color:var(--ui-muted-text);
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+body[data-lumina-page=workbench] #form .sampling-fields > button.secondary:hover {
+  background:var(--day-control);
+  color:var(--ui-foreground);
+}
+
+body[data-lumina-page=workbench] #form .workflow-parameters:has(>.parameter-header) {
+  background:var(--ui-card);
+  padding:14px;
+}
+#form .parameter-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  border-bottom:1px solid var(--ui-border);
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+body[data-lumina-page=workbench] #form .parameter-header .output-heading {
+  margin:0;
+  font-size:14px;
+}
+body[data-lumina-page=workbench] #form .parameter-header button.secondary {
+  display:inline-flex;
+  gap:5px;
+  width:auto;
+  height:28px;
+  padding:0 6px;
+  border:0;
+  box-shadow:none;
+  background:transparent;
+  color:var(--ui-muted-text);
+  font-size:var(--ui-caption);
+}
+#form .parameter-header button::before { content:"↶"; font-size:15px; }
+body[data-lumina-page=workbench] #form .parameter-header button.secondary:hover {
+  background:var(--day-control);
+  color:var(--ui-foreground);
+}
+body[data-lumina-page=workbench] #form .workflow-parameters :is(input[data-slot=input]:not([type=checkbox]),button[data-slot=select-trigger]) {
+  box-sizing:border-box;
+  height:34px;
+  min-height:34px;
+  padding-inline:10px;
+  border-radius:6px;
+  border-color:var(--ui-border);
+  background:var(--day-canvas);
+  box-shadow:none;
+}
+@media (pointer:coarse) {
+  body[data-lumina-page=workbench] #form .workflow-parameters :is(button[data-slot=select-trigger],.parameter-header button) { min-height:44px; }
+}
+
+/* The output and sampling sections share the inspector's surface and value column. */
+body[data-lumina-page=workbench] #form .output-settings:not(.edit-tuning) {
+  container-type:inline-size;
+  padding:16px 0 0;
+  border:0;
+  border-top:1px solid var(--ui-border);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body[data-lumina-page=workbench] #form .output-settings:not(.edit-tuning) .output-heading {
+  font-size:14px;
+  margin:0;
+}
+#form .parameter-header {
+  padding:0;
+  margin:0;
+  border:0;
+}
+body[data-lumina-page=workbench] #form .output-settings:not(.edit-tuning) :is(.output-settings-grid,.sampling-fields) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+  margin-top:10px;
+}
+body[data-lumina-page=workbench] #form :is(.output-settings:not(.edit-tuning) :is(.output-settings-grid,.sampling-fields) > .field:not([hidden]),.simple-fields > :is(.model-field,.workflow-field,.editor-parameter):not([hidden])) {
+  display:grid;
+  grid-template-columns:minmax(58px,21%) minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+}
+body[data-lumina-page=workbench] #form .output-settings:not(.edit-tuning) .field > label:not(.workflow-control-check) {
+  margin:0;
+}
+body[data-lumina-page=workbench] #form :is(.output-settings:not(.edit-tuning),.simple-fields > .model-field,.simple-fields > .workflow-field,.simple-fields > .editor-parameter) :is(input[data-slot=input]:not([type=checkbox]),button[data-slot=select-trigger]) {
+  height:32px;
+  min-height:32px;
+  width:100%;
+  padding-inline:10px;
+  background:var(--day-control);
+  border:1px solid transparent;
+  box-shadow:none;
+}
+body[data-lumina-page=workbench] #form :is(.output-settings:not(.edit-tuning),.simple-fields > .model-field,.simple-fields > .workflow-field,.simple-fields > .editor-parameter) :is(input[data-slot=input],button[data-slot=select-trigger]):focus-visible {
+  outline:2px solid var(--ui-ring);
+  outline-offset:1px;
+}
+@container (max-width:220px) {
+  body[data-lumina-page=workbench] #form :is(.output-settings:not(.edit-tuning) :is(.output-settings-grid,.sampling-fields) > .field:not([hidden]),.simple-fields > :is(.model-field,.workflow-field,.editor-parameter):not([hidden])) {
+    grid-template-columns:minmax(0,1fr);
+    gap:4px;
+  }
+}
+@media(pointer:coarse) {
+  body[data-lumina-page=workbench] #form :is(.output-settings:not(.edit-tuning),.simple-fields > .model-field,.simple-fields > .workflow-field,.simple-fields > .editor-parameter) :is(input[data-slot=input]:not([type=checkbox]),button[data-slot=select-trigger]) { min-height:44px; }
+}
+
+body[data-lumina-page=workbench] #form .simple-fields { container-type:inline-size; }
+body[data-lumina-page=workbench] #form .simple-fields > :is(.model-field,.workflow-field,.editor-parameter) > label {
+  margin:0;
+  font:400 var(--ui-caption)/1.4 var(--ui-font);
+  letter-spacing:normal;
+  color:var(--ui-muted-text);
+}
+body[data-lumina-page=workbench] #form .simple-fields > .model-field { margin-bottom:6px; }
+body[data-lumina-page=workbench] #form .simple-fields > :is(.model-field,.workflow-field,.editor-parameter) [data-ui-select] { min-width:0; }
+body[data-lumina-page=workbench] #form #image-references-field .empty-reference .reference-pick {
+  display:flex;
+  margin:0;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+/* Match the outpaint values to the same column as the edit-method picker. */
+body[data-lumina-page=workbench] #form #q-edit-padding .padding-grid {
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+}
+body[data-lumina-page=workbench] #form #q-edit-padding label {
+  display:grid;
+  grid-template-columns:minmax(58px,21%) minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  font:400 var(--ui-caption)/1.4 var(--ui-font);
+  color:var(--ui-muted-text);
+}
+body[data-lumina-page=workbench] #form #q-edit-padding input {
+  width:100%;
+  height:32px;
+  background:var(--day-control);
+  border:1px solid transparent;
+  padding-inline:10px;
+  box-shadow:none;
+}
+@container (max-width:220px) {
+  body[data-lumina-page=workbench] #form #q-edit-padding label {
+    grid-template-columns:minmax(0,1fr);
+    gap:4px;
+  }
+}
+@media(pointer:coarse) {
+  body[data-lumina-page=workbench] #form #q-edit-padding input { min-height:44px; }
+}
+
+#form .simple-fields .generation-input-label {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+body[data-lumina-page=workbench] #form textarea.workbench-prompt {
+  field-sizing:content;
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  padding:8.5px 10px 7.5px;
+  line-height:18px;
+  resize:none;
+  overflow-y:hidden;
+}
+
+body[data-lumina-page=workbench] #form textarea.workbench-prompt,
+body[data-lumina-page=workbench] #form #image-references-field .empty-reference .reference-pick {
+  font-size:var(--ui-caption);
+}
+
+body[data-lumina-page=workbench] #form #image-references-field .reference-note {
+  border-top:1px solid var(--ui-border);
+  padding-top:6px;
+  margin-top:4px;
+}
+body[data-lumina-page=workbench] #form #image-references-field .reference-note summary {
+  font-size:var(--ui-caption);
+  min-height:26px;
+}
+body[data-lumina-page=workbench] #form #image-references-field .reference-note textarea {
+  font-size:var(--ui-caption);
+  line-height:1.5;
+  height:auto;
+  min-height:36px;
+  margin:4px 0 0;
+}
+
+/* Consecutive picker rows belong to one settings group. */
+body[data-lumina-page=workbench] #form .simple-fields > .workflow-field:has(#moss-flow):has(+ .workflow-field:not([hidden])) {
+  margin-bottom:6px;
+}
+
+
+body[data-lumina-page=workbench] #form .simple-fields > #upscale-model-field {
+  margin-bottom:6px;
+}
+
+/* Uploaded media starts a new group after the compact edit parameters. */
+body[data-lumina-page=workbench] #form[data-cutout] .simple-fields > .cutout-method:has(#edit-method),
+body[data-lumina-page=workbench] #form .simple-fields > #scale-field:not([hidden]) {
+  margin-bottom:16px;
+}
+
+html body[data-lumina-page=workbench] #form .workbench-upload:not([hidden]):not(.has-reference *) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-height:52px;
+  padding:8px 12px;
+  font-family:inherit;
+  font-size:var(--ui-caption);
+  line-height:18px;
+  cursor:pointer;
+}

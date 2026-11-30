@@ -1,0 +1,69 @@
+:root {
+  --lumina-card-border:1px solid var(--ui-border,#e4e4e7);
+  --lumina-card-radius:8px;
+  --lumina-card-shadow:0 1px 2px #18181b08;
+}
+html body :is([data-slot=alert-dialog-content],dialog#metadata-dialog,dialog#pe-dialog,dialog#prompt-create-overlay,#dialog[role=alertdialog]) {
+  --dialog-inset:24px;
+  background:var(--ui-card,#fff);
+  color:var(--ui-foreground,#242426);
+  border:var(--lumina-card-border);
+  border-radius:var(--lumina-card-radius);
+  box-shadow:0 8px 32px #18181b1a,0 2px 6px #18181b0a;
+  box-sizing:border-box;
+  font-family:var(--ui-font,"Segoe UI Variable","Microsoft YaHei UI",sans-serif);
+}
+html body [data-slot=alert-dialog-content] {
+  z-index:181;
+  display:grid;
+  width:min(400px,calc(100vw - 32px));
+  max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  padding:var(--dialog-inset);
+  gap:22px;
+}
+html body [data-slot=alert-dialog-header] {
+  display:grid; gap:6px;
+  padding:0;
+  text-align:start;
+}
+html body :is([data-slot=alert-dialog-title],#dialog-title,#metadata-dialog h2,#pe-dialog h2) {
+  margin:0; font-size:17px; line-height:1.5; font-weight:600; color:inherit;
+}
+html body :is([data-slot=alert-dialog-description],#dialog-detail) {
+  margin:0; font-size:13px; line-height:1.6; color:var(--ui-muted-text,#626269); overflow-wrap:anywhere;
+}
+html body :is([data-slot=alert-dialog-footer],#dialog footer,#metadata-dialog .form-actions,#pe-dialog .form-actions) {
+  display:flex; flex-flow:row wrap; justify-content:flex-end; gap:8px; align-items:center;
+  margin:0; border:0; padding:0; background:transparent;
+}
+html body :is([data-slot=alert-dialog-footer],#dialog footer,.form-actions) button {
+  appearance:none; flex:0 0 auto; min-width:62px; height:34px; padding:0 14px;
+  border:1px solid var(--ui-border,#dedee2); border-radius:6px; background:var(--ui-card,#fff); color:inherit; font:inherit; font-size:13px; box-shadow:none;
+}
+html body :is([data-slot=alert-dialog-action],#dialog footer .primary) { font-weight:600; }
+html body :is([data-slot=alert-dialog-footer],#dialog footer,.form-actions) button:hover { background:var(--ui-muted,#f4f4f5); }
+html body :is([data-slot=alert-dialog-footer],#dialog) button:focus-visible { outline:2px solid var(--ui-ring,#555); outline-offset:1px; }
+html body #dialog .content { padding:22px 40px 18px var(--dialog-inset); }
+html body #dialog footer { padding:0 var(--dialog-inset) 20px; }
+html body #dialog-detail:not([hidden]) { margin-top:6px; }
+#dialog :is(.eyebrow,#symbol) { display:none; }
+html body #dialog :is(#close,#dialog-check-label) { color:#606064; }
+html body :is(#metadata-dialog,#pe-dialog) { padding:0; }
+html body :is(#metadata-dialog,#pe-dialog) form { padding:var(--dialog-inset); }
+html body :is(#metadata-dialog,#pe-dialog) .form-actions { margin:20px 0 0; }
+html body [data-slot=alert-dialog-overlay],html body .backdrop:has(>#dialog) { background:rgb(24 24 27 / 35%); }
+html body [data-slot=alert-dialog-overlay] { z-index:180; }
+dialog:is(#metadata-dialog,#pe-dialog,#prompt-create-overlay)::backdrop { background:rgb(24 24 27 / 35%); }
+html body [data-slot=alert-dialog-content] [data-slot=alert-dialog-header] {
+  justify-self:stretch; justify-items:start; text-align:left;
+}
+html body [data-slot=alert-dialog-header] [data-slot=alert-dialog-title] {
+  width:100%; text-align:left;
+}
+
+html body :is([role=alertdialog],#pe-dialog,#metadata-dialog) :is([data-slot=alert-dialog-action],button.primary) {
+  background:var(--ui-foreground,#202022); color:var(--ui-card,#fff); border-color:transparent;
+}
+html body :is([role=alertdialog],#pe-dialog,#metadata-dialog) :is([data-slot=alert-dialog-action],button.primary):hover { opacity:.88; }

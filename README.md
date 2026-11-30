@@ -36,3 +36,11 @@ First launch prepares Qwen-Image-2.1. Open the model library and click the downl
 | Krea2 Moody Cutie | `moodyCutieMixFreeKrea2_v60_nvfp4.safetensors` | `qwen3vl_4b_fp8_scaled.safetensors` | `qwen_image_vae.safetensors` |
 | Krea2 Moody Mix | `moodyKrea2MixUncensoredV8SEGoes_v80_nvfp4.safetensors` | `qwen3vl_4b_fp8_scaled.safetensors` | `qwen_image_vae.safetensors` |
 | Moody Moss Mix V6 FP8 | `Moody-Moss-Mix-V6_00001__clean-fp8.safetensors` | `qwen3.5_9b_int8_convrot.safetensors` | `flux2-vae_small.safetensors` |
+
+## Lite 前端开发
+
+Web 界面的共享组件位于 `frontend/components/ui/`，来自 shadcn/ui。主题、导航、选择器和对话框的接入代码在 `frontend/`，工作台的表单和画布交互在 `frontend/workbench/`。亮色主题的入口是 `webui/appearance.css`，由服务端按用户的外观设置加载。
+
+在 `frontend` 目录运行 `npm ci` 安装开发依赖，`npm run check` 检查类型，`npm run build` 生成 Web 资源。已发布的离线资源随 Lite 一起分发。启动和使用工作台无需 Node 或外部 CDN。
+
+本地 Lite 已启动时，运行 `npm run smoke` 可用 Edge 验证主要页面和编辑表单。测试会拦截示例图片的上传和生成请求。桌面离线预览使用 `node ../desktop/build-preview.cjs` 从同一套产物同步。

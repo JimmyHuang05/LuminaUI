@@ -30,18 +30,18 @@ body[data-page="4"] main{display:block;text-align:center}body[data-page="4"] .st
 @media(max-width:700px){main{grid-template-columns:1fr;gap:22px;padding-block:22px}.story{max-width:100%}.photo{inset:0;background-position:center 38%;mask-image:linear-gradient(#0009,transparent 78%)}.art{min-height:0}.sample,.frame{display:none}.screen,.stack{display:none}body[data-page="2"] .screen{display:block;width:min(75%,360px)}body[data-page="3"] .stack{display:none}h1{font-size:clamp(40px,9vw,60px)}footer{padding-block:16px}.dots i{width:14px}.dots i.current{width:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><link rel="stylesheet" href="canvas-intro.css"></head><body data-design="canvas">
-<header><span class="wordmark">Lumina<span>UI</span></span><span id="edition">Qwen-Image-2.1</span></header>
+<header><span class="wordmark">Lumina<span>UI</span></span><span id="edition">Moody Moss Mix V6</span></header>
 <div class="scene" aria-hidden="true"><div class="photo"></div></div>
 <main><section class="story"><div class="count" id="chapter"></div><div class="seal" aria-hidden="true">✓</div><h1 id="title"></h1><p id="copy"></p>
-<div hidden id="resources"><ul><li>Python、PyTorch 与 ComfyUI <span>2.1 GB</span></li><li>主模型、文本编码器与 VAE <span>17.3 GB</span></li><li>文生图工作流 <span>已安装</span></li></ul><progress hidden id="meter" aria-label="当前资源下载进度"></progress></div><p id="notice" role="status" aria-live="polite"></p><button id="enter" hidden>进入首页　↗</button></section>
-<aside class="art" aria-hidden="true"><div class="sample">Qwen-Image-2.1　/　本地生成样张</div><div class="frame"></div><div class="screen"><img src="docs/images/index.png" alt=""></div><div class="stack"><i></i><i></i><i></i></div></aside></main>
+<div hidden id="resources"><ul><li>Python、PyTorch 与 ComfyUI <span>2.1 GB</span></li><li>主模型、文本编码器与 VAE <span>15.1 GB</span></li><li>文生图工作流 <span>已安装</span></li></ul><progress hidden id="meter" aria-label="当前资源下载进度"></progress></div><p id="notice" role="status" aria-live="polite"></p><button id="enter" hidden>进入首页　↗</button></section>
+<aside class="art" aria-hidden="true"><div class="sample">Moody Moss Mix V6　/　本地生成样张</div><div class="frame"></div><div class="screen"><img src="docs/images/index.png" alt=""></div><div class="stack"><i></i><i></i><i></i></div></aside></main>
 <footer><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><nav><button id="back">返回</button><button id="next">下一步</button></nav></footer>
 <script>
 const preview=location.protocol==='file:';
 const legacyPreview=preview && ['gallery','system'].includes(new URLSearchParams(location.search).get('design'));
 const pages=[
  ['欢迎使用 LuminaUI','你的本地图像工作室。'],
- ['从描述到作品','写下画面描述，选择画幅，用 Qwen-Image-2.1 生成图像。'],
+ ['从描述到作品','写下画面描述，选择画幅，用 Moody Moss Mix V6 生成图像。'],
  ['在你的电脑上运行','LuminaUI 使用本机 NVIDIA GPU 生成图像，作品保存在安装目录的输出文件夹中。'],
  ['准备本地资源','首次准备需联网，请预留 40 GB 磁盘空间。'],
  ['选择工作室外观','为首页和工作台选择浅色、深色，或跟随系统。']
@@ -75,7 +75,7 @@ async function api(path,method='GET'){
 const phases={runtime:'检查或下载 Windows 运行包…',extract:'正在安装 Python、PyTorch 和 ComfyUI…',cuda:'正在检查 NVIDIA GPU 和 Python 依赖…',engine:'正在加载内置工作流，核验引擎并连接工作台…'};
 async function monitor(){
  try{
- const state=preview?(++sim>7?{state:'ready'}:{state:'working',phase:['runtime','extract','cuda','diffusion_models/Qwen-Image-2.1','diffusion_models/Qwen-Image-2.1','diffusion_models/Qwen-Image-2.1','engine'][sim-1],...((sim>=4&&sim<=6)?{bytes:(sim-4)*3500000000,total:7256783064}:{})}):await api('status');
+ const state=preview?(++sim>7?{state:'ready'}:{state:'working',phase:['runtime','extract','cuda','diffusion_models/Moody Moss Mix V6','diffusion_models/Moody Moss Mix V6','diffusion_models/Moody Moss Mix V6','engine'][sim-1],...((sim>=4&&sim<=6)?{bytes:(sim-4)*3500000000,total:7256783064}:{})}):await api('status');
  window.dispatchEvent(new CustomEvent('intro-progress',{detail:state}));
  if(state.state==='ready'){busy=false;ready=true;page=legacyPreview?4:3;render();$(legacyPreview?'enter':'next').focus();return;}
  if(state.state==='failed')throw Error(state.message||'准备失败，请检查网络、驱动和剩余磁盘空间后重试。');

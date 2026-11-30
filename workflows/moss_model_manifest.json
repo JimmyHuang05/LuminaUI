@@ -1,0 +1,17 @@
+[
+  {
+    "file": "ComfyUI/models/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+    "bytes": 9748121532,
+    "sha256": "32e3787472f708fa5f83624acbf5ef23f7fc89c439e05065ea57cfe5a97f025a"
+  },
+  {
+    "file": "ComfyUI/models/vae/flux2-vae_small.safetensors",
+    "bytes": 249521340,
+    "sha256": "d8d52ba036475f5fb07c8b435e176d3d97ebfa82f0d1a1c317f9cc1e25bd013b"
+  },
+  {
+    "file": "ComfyUI/models/diffusion_models/Moody-Moss-Mix-V6_00001__clean-fp8.safetensors",
+    "bytes": 5082776746,
+    "sha256": "f8c715609ec11b4cd542d63e10b08302ec37b54b81affc9ad9cf3c685fc060e8"
+  }
+]

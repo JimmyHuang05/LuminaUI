@@ -21,7 +21,7 @@ $worker = $null
 $started = $false
 $ready = $false
 $finished = $false
-$models = Get-Content "$root/workflows/qwen21_model_manifest.json" -Raw | ConvertFrom-Json
+$models = Get-Content "$root/workflows/moss_model_manifest.json" -Raw | ConvertFrom-Json
 function Get-State {
     if (!$started) { return @{state='idle'} }
     $phase = if (Test-Path "$runtime/prepare-phase") { Get-Content "$runtime/prepare-phase" -Raw }

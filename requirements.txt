@@ -4,3 +4,4 @@ pillow
 psutil
 safetensors
 scipy
+-r ComfyUI/custom_nodes/seedvr2_videoupscaler/requirements.txt

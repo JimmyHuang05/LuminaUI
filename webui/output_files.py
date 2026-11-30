@@ -23,7 +23,7 @@ def finalize_outputs(job):
         source=names.get(job['image'],Path(job['image']).name)
         stem=Path(source).stem+'_'+str(job.get('scale','2x')).lower()
     else:
-        model={'krea_cutie':'Krea2_Edit_Cutie','krea_mix':'Krea2_Edit_Mix_v8','cutie':'Krea2_Cutie_v6','mix_v8':'Krea2_Mix_v8','pro_mix':'ZIT_Moody_Pro_Mix','qwen':'Qwen_Image_2.1','ray':'Ray_Qwen2.1_v1_INT8_Convrot'}.get(job.get('generation_model'),'Qwen_Image_2.1')
+        model={'birefnet':'Cutout','moss_sft':'Moody_Moss','krea_cutie':'Krea2_Edit_Cutie','krea_mix':'Krea2_Edit_Mix_v8','cutie':'Krea2_Cutie_v6','mix_v8':'Krea2_Mix_v8','pro_mix':'ZIT_Moody_Pro_Mix','qwen':'Qwen_Image_2.1','ray':'Ray_Qwen2.1_v1_INT8_Convrot'}.get(job.get('generation_model'),'Qwen_Image_2.1')
         stem=model+'_'+time.strftime('%Y%m%d%H%M%S',time.localtime(job['finished']))
     stem=re.sub(r'[<>:"/\\|?*\x00-\x1f]','_',stem).rstrip(' .')[:180] or 'image'
     for image in job['images']:

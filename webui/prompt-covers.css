@@ -1,13 +1,4 @@
-.prompt-list>.prompt-card,.prompt-list>.prompt-card:first-child{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px;padding:10px;min-height:118px;cursor:default}
-.prompt-card>.prompt-card-copy{display:flex;flex-direction:column;gap:0;min-width:0;margin:0}
-.prompt-card .prompt-card-heading{margin:0;min-height:0;flex:none}
-.prompt-card .prompt-card-heading>b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:18px;max-height:36px;overflow:hidden;text-overflow:ellipsis}
-.prompt-card .prompt-card-preview{display:block;-webkit-line-clamp:unset;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:18px;margin:5px 0 7px;font-size:10px;line-height:18px;flex:none}
-.prompt-card .prompt-card-copy>.prompt-card-tags{margin:0 0 7px;gap:4px;overflow:hidden;padding:0}
-.prompt-card .prompt-card-tag{font-size:9px;line-height:14px;max-width:82px;padding:0 4px;border-radius:3px}
-.prompt-card .prompt-card-copy>.prompt-card-actions{display:flex;justify-content:flex-end;margin-top:auto;padding:0;gap:5px;flex-wrap:wrap}
-.prompt-card .prompt-card-actions button{padding:3px 7px;line-height:16px;font-size:10px;min-height:24px}
-.prompt-card .prompt-cover,.prompt-cover-editor .prompt-cover{position:relative;display:block;width:72px;height:96px;padding:0;margin:0;overflow:hidden;border:1px solid var(--day-line,#363636);border-radius:6px;background:var(--day-canvas,#191919);color:var(--day-secondary,#777);align-self:start}
+.prompt-cover-editor .prompt-cover{position:relative;display:block;padding:0;margin:0;overflow:hidden}
 .prompt-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .prompt-cover-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;font-size:9px;line-height:1.4;color:var(--day-secondary,#727272)}
 .prompt-cover-empty svg{width:23px;height:23px;color:var(--day-secondary,#777)}.prompt-cover.has-cover .prompt-cover-empty{visibility:hidden}
@@ -27,7 +18,3 @@
 .prompt-cover-result:hover{border-color:var(--day-line-strong,#999)}.prompt-cover-result img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
 .prompt-cover-result>span{font-size:10px;line-height:1.5;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:500px){.prompt-cover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prompt-cover-editor{gap:12px;padding:10px}}
-
-/* Square library covers preserve the complete image in every orientation. */
-.prompt-card .prompt-cover{height:auto;aspect-ratio:1}
-.prompt-card .prompt-cover img{object-fit:contain}

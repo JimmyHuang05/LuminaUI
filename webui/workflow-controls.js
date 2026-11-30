@@ -8,9 +8,10 @@
   const basic = document.createElement('div'); basic.className='workflow-output-controls';
   document.querySelector('.output-settings-grid').append(basic);
   const advanced = document.createElement('section'); advanced.className='output-settings workflow-parameters';advanced.setAttribute('aria-label','工作流参数');
-  advanced.innerHTML='<div class="output-heading">工作流参数</div><div class="workflow-stage-controls"></div>';
+  advanced.innerHTML='<div class="parameter-header"><h3 class="output-heading">工作流参数</h3></div><div class="workflow-stage-controls"></div>';
   const sampling = document.querySelector('.sampling-fields');
   const resetButton=sampling.querySelector('button.secondary'), originalReset=resetButton.onclick;
+  const header = advanced.querySelector('.parameter-header');
   const stage = advanced.querySelector('.workflow-stage-controls');
   const style = document.createElement('style');
   style.textContent='.workflow-output-controls{grid-column:1/-1}.workflow-output-controls:empty{display:none}.workflow-stage-controls:empty{display:none}.workflow-control-check{display:flex;align-items:center;gap:9px}.workflow-control-check input{width:16px!important;min-height:16px!important}.workflow-stage-controls .field{margin:14px 0}.workflow-output-controls .field{margin:14px 0 0}';
@@ -20,7 +21,7 @@
 
   function context() {
     const model=$('generation-model').value;
-    const profile=['qwen','ray','moss_sft'].includes(model)?model:model==='pro_mix'?'moody_zit_simple':$('generation-workflow').value;
+    const profile=['qwen','ray','moss_sft','qwen21_turbo'].includes(model)?model:model==='pro_mix'?'moody_zit_simple':$('generation-workflow').value;
     return {model,profile,key:model+':'+profile};
   }
   function defaults(model, profile) {
@@ -45,11 +46,8 @@
     for(const key of schema.profiles[profile].fields){
       const f=schema.fields[key],row=document.createElement('div');row.className='field';
       const label=document.createElement('label');label.htmlFor='workflow-'+key;label.textContent=f.label;
-      const input=document.createElement(f.choices?'select':'input');input.id=label.htmlFor;
-      if(f.choices)for(const value of f.choices)input.append(new Option(String(value)+(key==='upscale_factor'?'×':' px'),String(value)));
-      else if(f.type==='boolean'){input.type='checkbox';input.checked=state.values[key];}
-      else {input.type='number';input.min=f.min;input.max=f.max;input.step=f.step;}
-      if(f.type!=='boolean')input.value=state.values[key];
+      const unit=key==='upscale_factor'?'×':' px';
+      const input=window.LuminaUI.workflowInput(label.htmlFor,f,state.values[key],unit);
       const help=document.createElement('p');help.className='help';help.textContent=f.help;
       if(f.type==='boolean'){label.className='workflow-control-check';label.prepend(input);row.append(label,help);}else row.append(label,input,help);
       (f.basic?basic:stage).append(row);controls.set(key,{input,row});
@@ -63,7 +61,7 @@
     rendering=true;
     try {
       const visible=['01_text_to_image','02_character_consistency'].includes(mode);basic.hidden=!visible;advanced.hidden=!visible;
-      if(!visible){activeKey='';$('generation-steps').closest('.field').hidden=false;$('generation-steps').min=1;$('generation-steps').closest('.field').querySelector('.help').textContent='更多步数会增加耗时，但不一定更好。';resetButton.onclick=originalReset;resetButton.textContent='恢复当前模型推荐设置';return;}
+      if(!visible){if(resetButton.parentElement!==sampling)sampling.append(resetButton);activeKey='';$('generation-steps').closest('.field').hidden=false;$('generation-steps').min=1;$('generation-steps').closest('.field').querySelector('.help').textContent='更多步数会增加耗时，但不一定更好。';resetButton.onclick=originalReset;resetButton.textContent='恢复默认';resetButton.title='恢复当前模型推荐设置';return;}
       const c=context();
       if(c.key!==activeKey){
         activeKey=c.key;
@@ -76,8 +74,8 @@
       const intro=parent.querySelector(':scope > p.help');if(intro)intro.hidden=true;
       const photo=c.profile==='moody_krea2_i2i_4khd',hd=c.profile.includes('4khd'),simple=c.profile==='moody_krea2_simple';
       const process=$('krea-simple-mode').value, settings=states.get(c.key).values;
-      $('character-card-field').hidden=mode!=='01_text_to_image'||c.model==='ray';$('image-references-field').hidden=c.model==='ray';
-      const nativeRedraw=c.model==='pro_mix'&&(imageReferences.length||$('character-card').value);
+      $('image-references-field').hidden=['ray','qwen21_turbo'].includes(c.model);
+      const nativeRedraw=c.model==='pro_mix'&&imageReferences.length;
       $('ratio-field').hidden=photo||!!nativeRedraw;
       $('generation-steps').closest('.field').hidden=photo;
       $('generation-steps').disabled=photo;
@@ -86,17 +84,18 @@
       if(photo)$('generation-steps').value=Number($('redraw-creativity').value)<=50?7:9;
       document.querySelector('.refine-controls').hidden=!simple||process==='standard';
       for(const [key,{row,input}] of controls){
-        row.hidden=key==='character_strength'&&!$('character-card').value||key==='refine_steps'&&process==='standard'||key==='upscale_factor'&&process!=='upscale'||['face_steps','face_strength'].includes(key)&&!settings.face_enabled;input.disabled=row.hidden;
+        row.hidden=key==='character_strength'||key==='refine_steps'&&process==='standard'||key==='upscale_factor'&&process!=='upscale'||['face_steps','face_strength'].includes(key)&&!settings.face_enabled;input.disabled=row.hidden;
       }
       $('krea-simple-mode').options[0].textContent='快速生成';
       $('krea-simple-mode').options[2].textContent='细化并放大';
       if(hd)$('generation-workflow-help').textContent=photo?'上传原图后自动识图，保留构图与氛围；人物卡可选。':'分块细化与高清输出；人物卡和参考图可选。';
-      $('sampling-recommendation').textContent=schema.profiles[c.profile].label+' · '+(photo?'重绘步数随变化程度自动选择；下方参数作用于基础重绘。':'采样参数作用于基础生成，后续步骤独立设置。');
+      $('sampling-recommendation').textContent=c.profile==='moss_sft'?'Moody Moss 4K HD · Spectrum · 此处调整第一阶段；第二阶段固定 25 步计划（第 5 至 25 步），CFG 3。':schema.profiles[c.profile].label+' · '+(photo?'重绘步数随变化程度自动选择；下方参数作用于基础重绘。':'采样参数作用于基础生成，后续步骤独立设置。');
       const help=$('resolution-help');help.hidden=false;
-      help.textContent=hd?'这里选择基础尺寸；最终输出长边由下方控制。':nativeRedraw?'基础尺寸跟随原图比例，最终按细化倍率输出。':simple&&process==='upscale'?'这里选择基础尺寸；最终输出为基础尺寸的 '+settings.upscale_factor+' 倍。':simple&&process==='refine'?'最终尺寸为基础尺寸的 '+$('refine-scale').value+' 倍。':c.model==='pro_mix'?'最终尺寸约为基础尺寸的 '+settings.zit_scale+' 倍。':'';
+      help.textContent=c.profile==='moss_sft'?'这里选择基础尺寸；V5 最终按原比例输出，最长边 4096 像素。':hd?'这里选择基础尺寸；最终输出长边由下方控制。':nativeRedraw?'基础尺寸跟随原图比例，最终按细化倍率输出。':simple&&process==='upscale'?'这里选择基础尺寸；最终输出为基础尺寸的 '+settings.upscale_factor+' 倍。':simple&&process==='refine'?'最终尺寸为基础尺寸的 '+$('refine-scale').value+' 倍。':c.model==='pro_mix'?'最终尺寸约为基础尺寸的 '+settings.zit_scale+' 倍。':'';
       if(simple)$('krea-simple-help').textContent=process==='standard'?'':process==='refine'?'潜空间放大后补充细节。':'细化后使用 SeedVR2 放大。';
-      const reset=sampling.querySelector('button.secondary');
-      reset.textContent='恢复当前工作流默认设置';
+      const reset=resetButton;
+      if(reset.parentElement!==header)header.append(reset);
+      reset.textContent='恢复默认';reset.title='恢复当前工作流默认设置';
       reset.onclick=()=>{const old=states.get(activeKey),state=defaults(c.model,c.profile);for(const id of ['ratio','image-resolution'])state.basic[id]=old.basic[id];states.set(activeKey,state);rendering=true;apply(state);makeControls(c.profile,state);rendering=false;sync();};
     } finally {rendering=false;}
   }

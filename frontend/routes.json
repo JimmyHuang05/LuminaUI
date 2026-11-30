@@ -1,0 +1,8 @@
+{
+  "/": "home.html",
+  "/workbench": "index.html",
+  "/resources": "resources.html",
+  "/generated": "generated.html",
+  "/image-reader": "image-reader.html",
+  "/settings": "settings.html"
+}

@@ -95,3 +95,10 @@
 .pe-setup-dialog .pe-setup-options{display:grid;gap:10px;margin:20px 0}
 .pe-setup-options button{padding:11px 16px;text-align:left;border:1px solid var(--day-line,#454545);border-radius:9px;background:var(--day-control,#303030);color:var(--day-ink,#eee);cursor:pointer}
 .pe-setup-options small{color:var(--day-secondary,#aaa);line-height:1.6}
+
+@media(max-width:700px){
+  .pe-chat-form{min-width:0;max-width:100%;flex-wrap:wrap}
+  .pe-chat-form textarea{flex:1 1 100%;min-width:0}
+  .pe-chat-form .pe-model-picker{margin-left:auto;max-width:calc(100% - 100px)}
+  .pe-chat-form .pe-model-options{right:0;max-width:min(254px,calc(100vw - 80px))}
+}

@@ -25,12 +25,12 @@ def run():
         (storage / folder).mkdir(parents=True, exist_ok=True)
     data = ROOT / 'webui/data'
     data.mkdir(exist_ok=True)
-    graph = json.loads((ROOT / 'workflows/presets/01_text_to_image_api.json').read_text(encoding='utf-8'))
+    graph = json.loads((ROOT / 'workflows/moody_moss_4k_hd_v5_api.json').read_text(encoding='utf-8'))
     command = [sys.executable, '-s', str(engine / 'main.py'), '--listen', '127.0.0.1',
                '--port', str(ENGINE_PORT), '--base-directory', str(storage),
                '--reserve-vram', '2', '--preview-method', 'auto']
     with (data / 'comfyui.log').open('a', encoding='utf-8') as log:
-        process = subprocess.Popen(command, cwd=engine.parent, stdout=log, stderr=log)
+        process = subprocess.Popen(command, cwd=engine.parent, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, stdout=log, stderr=log)
         try:
             deadline = time.monotonic() + 240
             while True:
@@ -45,7 +45,7 @@ def run():
             missing = {node['class_type'] for node in graph.values()} - nodes.keys()
             if missing:
                 raise RuntimeError(f'Missing workflow nodes: {sorted(missing)}')
-            print('Qwen-Image-2.1 is ready: http://127.0.0.1:18290/', flush=True)
+            print('Moody Moss Mix V6 is ready: http://127.0.0.1:18290/', flush=True)
             sys.path.insert(0, str(ROOT / 'webui'))
             runpy.run_path(str(ROOT / 'webui/server.py'), run_name='__main__')
         finally:

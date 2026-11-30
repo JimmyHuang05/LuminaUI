@@ -1,0 +1,46 @@
+.q-reference-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px dashed var(--day-line-strong, #777);
+  border-radius: 10px;
+  color: var(--day-secondary, #aaa);
+  background: var(--day-control, #333);
+  overflow: hidden;
+}
+.q-reference-picker[hidden] {
+  display: none;
+}
+.q-reference-picker span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.q-reference-picker:focus-within {
+  outline: 2px solid var(--day-link, #80a9e2);
+  outline-offset: 2px;
+}
+.q-reference-picker input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+#form[data-cutout] .simple-fields > :not(#image-field):not(.cutout-method),
+#form[data-cutout]
+  > :not(.simple-intro):not(.simple-fields):not(#error) {
+  display: none !important;
+}
+
+#form.spectrum-cutie #simple-advanced {
+  display: none !important;
+}

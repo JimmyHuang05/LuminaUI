@@ -227,7 +227,7 @@
       if (!rows.length) return {};
       const result = await api('/api/lora-v2/validate', {method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({preset,generation_model:model,generation_workflow:workflow,prompt,lora_v2:config})});
-      if (result.warnings.length && !confirm(result.warnings.join('\n') + '\n\n继续本次生成？')) throw Error('已取消，LoRA 选择仍保留。');
+      if (result.warnings.length && !(await window.LuminaUI.confirmAction(result.warnings.join('\n'), byId('submit'), '继续', '继续本次生成？'))) throw Error('已取消，LoRA 选择仍保留。');
       config.acknowledgement = result.acknowledgement;
       return {lora_v2:config};
     },
