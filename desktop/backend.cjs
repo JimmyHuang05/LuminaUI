@@ -42,7 +42,7 @@ function createBackend({root,check=probe,launch=startService,wait=ms=>new Promis
     report('正在检查本地服务…');
     if(await check())return {reused:true};
     if(!owned || owned.exited)owned=launch(root);
-    report('正在检查运行环境与 Qwen 权重。首次下载约 19.4 GB，请保持窗口打开。');
+    report('正在准备 Lite 运行环境并检查 Moss 模型…');
     const deadline=now()+timeout;
     while(now()<deadline) {
       if(await check())return {reused:false};

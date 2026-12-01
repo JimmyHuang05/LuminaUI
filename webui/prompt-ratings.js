@@ -5,6 +5,10 @@
   window.promptRatings = {
     labels,
     label: row => labels[level(row)] || '',
+    badge(row, className, target) {
+      const appearance = className ?? ('prompt-card-tag ' + this.tagClass(row));
+      return window.LuminaUI.badge(this.label(row), appearance, target);
+    },
     visible: row => ['r15','nsfw'].includes(level(row)),
     tagClass: row => level(row)==='r15' ? 'r15-tag' : 'nsfw-tag',
     normalTags: row => (row.tags||[]).filter(t=>!reserved.has(t.trim().toUpperCase())),

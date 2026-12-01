@@ -75,7 +75,11 @@ async function joinSources(files) {
 const app = (
   await Promise.all(scripts.map((name) => read("workbench/" + name + ".js")))
 ).join("\n;\n");
+const home = await build({
+  entryPoints: ["home.js"], bundle: true, format: "iife", write: false, target: "es2022",
+});
 const files = {
+  "home.js": home.outputFiles[0].text,
   "studio-shell.js":
     "/*! shadcn/ui: " +
     (await read("components/ui/LICENSE")).replaceAll("*/", "* /") +

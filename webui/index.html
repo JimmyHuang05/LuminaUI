@@ -386,8 +386,7 @@
               ＋
             </button>
           </div>
-          <div class="statusline" id="job-status"></div>
-          <progress id="progress" hidden></progress>
+          <progress id="progress" aria-label="生成进度" hidden></progress>
         </section>
       </div>
       <section class="history" id="history-drawer" aria-label="历史记录" inert>
@@ -408,8 +407,7 @@
           </button>
         </div>
         <div class="asset-search">
-          <span data-icon="search"></span
-          ><input
+          <input
             id="asset-search"
             type="search"
             placeholder="搜索资产…"
@@ -484,9 +482,6 @@
           <div class="lightbox-parameter-heading">
             <h2>图片参数</h2>
             <button type="button" id="lightbox-reuse" class="secondary" aria-label="复用参数" title="复用参数" hidden>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 6 6v3"/>
-              </svg>
             </button>
           </div>
           <div id="lightbox-details"></div>

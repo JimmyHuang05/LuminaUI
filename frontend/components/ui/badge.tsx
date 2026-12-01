@@ -25,6 +25,26 @@ const badgeVariants = cva(
   }
 )
 
+type BadgeVariant = NonNullable<VariantProps<typeof badgeVariants>["variant"]> | "presentation";
+
+function badgeProps(variant: BadgeVariant, className?: string) {
+  return {
+    "data-slot": "badge",
+    "data-variant": variant,
+    className: variant === "presentation" ? className : cn(badgeVariants({ variant }), className),
+  };
+}
+
+// Existing cards provide their own typography, spacing and rating colours.
+export function badge(text: string, className: string, target = document.createElement("span")) {
+  const props = badgeProps("presentation", className);
+  target.dataset.slot = props["data-slot"];
+  target.dataset.variant = props["data-variant"];
+  target.className = props.className || "";
+  target.textContent = text;
+  return target;
+}
+
 function Badge({
   className,
   variant = "default",
@@ -36,9 +56,7 @@ function Badge({
 
   return (
     <Comp
-      data-slot="badge"
-      data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      {...badgeProps(variant ?? "default", className)}
       {...props}
     />
   )

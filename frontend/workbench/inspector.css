@@ -313,9 +313,6 @@
   align-items: center;
   justify-content: center;
 }
-#job-status {
-  font-variant-numeric: tabular-nums;
-}
 .generation-placeholder.is-idle::before {
   display: none;
 }

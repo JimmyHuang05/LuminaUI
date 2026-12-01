@@ -15,7 +15,7 @@ document.getElementById('app-home').onclick=()=>api.action('home');
 document.getElementById('app-tasks').onclick=()=>api.action('tasks');
 document.getElementById('app-settings').onclick=()=>api.action('settings');
 api.onEngine?.(state=>{
- document.getElementById('engine-label').textContent=state.preview?'界面预览':state.online?'引擎就绪':'引擎离线';
+ document.getElementById('engine-label').textContent=state.preview?'界面预览':state.online?'ComfyUI在线':'ComfyUI离线';
  document.getElementById('engine-dot').classList.toggle('online',state.online);
  document.getElementById('task-label').textContent=state.queue?state.queue+' 个任务':'任务';
 });

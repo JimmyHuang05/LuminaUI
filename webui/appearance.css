@@ -332,6 +332,7 @@ html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):focus-visi
 
 /* Apply the idle state consistently across legacy buttons and shadcn triggers. */
 html body[data-lumina-page] :is(button,a[data-slot=button],a.primary):not(:where(
+  .pe-model-picker [data-slot=select-trigger],
   :hover,:active,.active,.selected,[role=alertdialog] button,dialog .form-actions button,[aria-current=page],[aria-expanded=true],
   [aria-selected=true],[aria-pressed=true],[aria-checked=true],
   [data-state=active],[data-state=open],[data-state=on],[data-state=checked]
@@ -387,4 +388,33 @@ html body[data-lumina-page=workbench] .sidebar button:is(.tab,.rail-button) {
 }
 html body[data-lumina-page=workbench] .sidebar button:focus-visible {
   outline-offset: -3px;
+}
+
+/* The native title bar draws the horizontal divider above the workbench. */
+html.lumina-desktop body[data-lumina-page=workbench] aside.sidebar {
+  border-width: 0 1px 0 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body[data-lumina-page=resources] .collection-types [data-slot=tabs-list] {
+  gap:8px;
+  padding:0;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body[data-lumina-page=resources] .collection-types [data-slot=tabs-list] button[data-slot=tabs-trigger] {
+  height:36px;
+  padding:0 14px;
+  border:1px solid var(--ui-border);
+  border-radius:6px;
+  color:var(--ui-foreground);
+  box-shadow:none;
+}
+body[data-lumina-page=resources] .collection-types [data-slot=tabs-list] button[data-state=active] {
+  background:var(--ui-accent);
+  border-color:var(--ui-input);
 }

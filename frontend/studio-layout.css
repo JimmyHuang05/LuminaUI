@@ -181,7 +181,7 @@ html.lumina-desktop [data-lumina-page=workbench] .rail-brand,html.lumina-desktop
 [data-lumina-page=workbench] .settings{border-left:1px solid var(--day-line,#ffffff12);background:var(--day-canvas,#1b1b1b)}
 [data-lumina-page=workbench] .settings-title{border-color:var(--day-line,#ffffff0c)}
 [data-lumina-page=workbench] :is(.field label,.comfy-select-trigger,.secondary,.run-toolbar #submit){font-size:13px}
-[data-lumina-page=workbench] :is(.help,.statusline){font-size:12px;color:var(--day-secondary,#a0a0a0)}
+[data-lumina-page=workbench] .help{font-size:12px;color:var(--day-secondary,#a0a0a0)}
 [data-lumina-page=workbench] .run-toolbar,[data-lumina-page=workbench] .view-toolbar{box-shadow:none;border-color:var(--day-line,#ffffff16);background:var(--day-surface,#202020)}
 [data-lumina-page=reader] .model-note{font-size:12px!important;color:var(--day-secondary,#a3a3a3)!important}
 [data-lumina-page=reader] .panel-head{color:var(--day-secondary,#aaa);font-size:13px}
@@ -288,11 +288,11 @@ dialog.lumina-detail[open]{display:flex;flex-direction:column}
 .lumina-detail .ld-module p{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .lumina-detail .ld-section{margin-top:28px;padding-top:24px;border-top:1px solid var(--lumina-line)}
 .lumina-detail .ld-section>h3{margin-bottom:16px}
-.lumina-detail .ld-facts{display:grid;gap:12px;margin:0;padding:0;font-size:12px;line-height:1.7}
-.lumina-detail .ld-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline}
-.lumina-detail .ld-facts dt{margin:0;color:var(--day-secondary,#8b8b8b);font-size:11px}
-.lumina-detail .ld-facts dd{margin:0;min-width:0;color:var(--day-ink,#bcbcbc);overflow-wrap:anywhere}
-.lumina-detail .ld-facts .ld-id{font:10px/1.8 ui-monospace,monospace;color:var(--day-secondary,#929292);user-select:all}
+:is(.lumina-detail,.cover-parameters) .ld-facts{display:grid;gap:12px;margin:0;padding:0;font-size:12px;line-height:1.7}
+:is(.lumina-detail,.cover-parameters) .ld-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline}
+:is(.lumina-detail,.cover-parameters) .ld-facts dt{margin:0;color:var(--day-secondary,#8b8b8b);font-size:11px}
+:is(.lumina-detail,.cover-parameters) .ld-facts dd{margin:0;min-width:0;color:var(--day-ink,#bcbcbc);overflow-wrap:anywhere}
+:is(.lumina-detail,.cover-parameters) .ld-facts .ld-id{font:10px/1.8 ui-monospace,monospace;color:var(--day-secondary,#929292);user-select:all}
 .lumina-detail .ld-link,.lumina-detail .ld-origin{color:var(--day-ink,#c4c4c4);text-decoration:underline;text-underline-offset:4px}
 .lumina-detail .ld-origin{display:block;margin-top:20px;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 .lumina-detail .ld-link:hover,.lumina-detail .ld-origin:hover{color:var(--day-ink,#eee)}
@@ -340,3 +340,10 @@ dialog.lumina-detail[open]{display:flex;flex-direction:column}
 .model-package .package-status{font-size:11px;color:var(--day-secondary,#aaa);padding:2px 7px;border:1px solid var(--day-line,#555);border-radius:4px;white-space:nowrap}
 .model-package .package-detail{grid-column:1/-1;margin:0;font-size:12px;color:var(--day-secondary,#aaa);overflow-wrap:anywhere}
 .model-package button{justify-self:start}
+
+.cover-parameters {min-width:0; color:var(--ui-muted-text); font-size:12px}
+.cover-parameters[hidden] {display:none}
+.cover-parameters h3,.cover-parameters h4 {margin:0 0 10px; color:var(--ui-foreground); font-size:13px; font-weight:600}
+.cover-parameters h4 {font-size:12px; margin-top:14px}
+.cover-parameters dl:empty {display:none}
+.composer-meta .cover-parameters {padding:12px; border:1px solid var(--ui-border); border-radius:8px}

@@ -1,5 +1,6 @@
 """Local, durable prompt-card covers. Never starts an image generation job."""
 import storage_paths
+import cover_parameters
 import asyncio
 import io
 import math
@@ -121,6 +122,9 @@ def copy_output(body, jobs, output_directory):
 async def image(request):
     cover_id, variant = request.match_info['cover_id'], request.match_info['variant']
     validate_id(cover_id)
+    if variant == 'settings':
+        result = await asyncio.to_thread(cover_parameters.read, DIRECTORY, cover_id)
+        return web.json_response(result, headers={'Cache-Control':'no-store'})
     if variant not in ('full','thumb','source'): raise web.HTTPNotFound()
     if variant=='source':
         metadata_path=DIRECTORY/(cover_id+'-source.json')

@@ -1,3 +1,9 @@
+import { bindDisclosureMenus } from "./components/disclosure-menus";
+import { coverParameters } from "./components/cover-parameters";
+import { badge } from "./components/ui/badge";
+import { assetDisplayName, createReuseIcon } from "./components/asset-display";
+import { mountSearchField } from "./components/search-field";
+
 import { bindDropZone } from "./components/drop-zone";
 import { imageGallery } from "./components/image-gallery";
 import { editModelInfo } from "./components/model-info";
@@ -8,7 +14,7 @@ import { pageHref } from "./page-href";
 import { mountEditFields } from "./edit-fields";
 import { confirmAction, installWorkbenchConfirmation } from "./confirmation";
 import { mountMenus } from "./workbench-menus";
-import { mountHome, mountLibraryTabs, createTabStrip } from "./navigation";
+import { mountLibraryTabs, createTabStrip } from "./navigation";
 import { mountSelect, releaseDetachedSelects } from "./select-control";
 import { mountStudioShell } from "./studio-shell";
 
@@ -18,7 +24,9 @@ declare const CONTROL_RECIPES: Record<
 >;
 
 window.LuminaUI = {
-  bindDropZone,
+  coverParameters,
+  assetDisplayName, createReuseIcon, mountSearchField, badge,
+  bindDisclosureMenus, bindDropZone,
   imageGallery,
   editModelInfo,
   createContextMenu,
@@ -73,10 +81,10 @@ function enhance(el: Element) {
 }
 
 function initialize() {
+  if (document.body.dataset.luminaPage === "chat") return;
   mountStudioShell();
   if (document.body.dataset.luminaPage === "workbench")
     installWorkbenchConfirmation();
-  if (document.body.dataset.luminaPage === "home") mountHome();
   document.querySelectorAll(controls).forEach(enhance);
   new MutationObserver((records) => {
     let removed = false;

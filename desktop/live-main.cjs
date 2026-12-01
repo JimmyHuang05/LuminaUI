@@ -8,14 +8,15 @@ const root=path.resolve(__dirname,'..');
 const backend=createBackend({root});
 const splash=pathToFileURL(path.join(__dirname,'startup.html')).href;
 let primary;
-app.setName('LuminaUI');
+app.setName('LuminaUI Lite');
+app.setPath('userData',path.join(app.getPath('appData'),'LuminaUI Lite'));
 if(!app.requestSingleInstanceLock()){app.quit();}else{
   app.on('second-instance',()=>{if(primary&&!primary.isDestroyed()){if(primary.isMinimized())primary.restore();primary.show();primary.moveTop();primary.focus();}});
-  app.whenReady().then(start).catch(error=>{dialog.showErrorBox('LuminaUI 启动失败',error.stack||error.message);app.quit();});
+  app.whenReady().then(start).catch(error=>{dialog.showErrorBox('LuminaUI Lite 启动失败',error.stack||error.message);app.quit();});
 }
 function local(url){try{return new URL(url).origin===ORIGIN;}catch{return false;}}
 async function external(url){try{const parsed=new URL(url);if(['https:','http:'].includes(parsed.protocol))await shell.openExternal(parsed.href);}catch{}}
-function newWindow(){return createShell({partition:'persist:lumina',loadTab:async(win,contents,id,url)=>{wire(win,contents);await connect(win,contents,url||ORIGIN+'/workbench?page='+encodeURIComponent(id));}});}
+function newWindow(){return createShell({partition:'persist:lumina-lite',loadTab:async(win,contents,id,url)=>{wire(win,contents);await connect(win,contents,url||ORIGIN+'/workbench?page='+encodeURIComponent(id));}});}
 function wire(win,contents){
   contents.setWindowOpenHandler(({url})=>{
     if(local(url))win.openSection(url);
@@ -33,7 +34,7 @@ async function connect(win,contents=win.contentWebContents,target=ORIGIN+'/workb
   catch(error){report(error.message,true);}
 }
 async function start(){
-  const ses=session.fromPartition('persist:lumina');
+  const ses=session.fromPartition('persist:lumina-lite');
   ses.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
   ses.setPermissionCheckHandler(()=>false);
   ses.on('will-download',(_event,item,contents)=>{

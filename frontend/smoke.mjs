@@ -19,8 +19,12 @@ const shot = (name) =>
   });
 try {
   await page.goto(origin);
-  await page.locator(".shortcuts [data-slot=card] a").first().waitFor();
-  assert.equal(await page.locator(".shortcuts a").count(), 4);
+  await page.locator(".shortcuts a:visible").first().waitFor();
+  assert.equal(await page.locator(".shortcuts a:visible").count(), 5);
+  await page.getByRole("link", { name: /^开始创作/ }).click();
+  await page.locator("#prompt:visible").waitFor();
+  await page.locator(".sidebar .tab.active").filter({ hasText: "图片生成" }).waitFor();
+  await page.goto(origin);
   await shot("home");
   await page.locator('.shortcuts a[href*="03_image_edit"]').click();
   const method = page.locator("#edit-method + [data-ui-select] button");
@@ -200,6 +204,32 @@ try {
   await dialog.waitFor();
   await dialog.getByRole("button", { name: "取消" }).click();
   await page.waitForFunction(() => window.confirmResult === false);
+  // A native select backs the chat picker. Preserve its compact pill and composer focus.
+  const providers = [
+    {id:"local", name:"本地测试", available:true, kind:"local"},
+    {id:"cloud", name:"云端测试", available:true, kind:"cloud"},
+    {id:"offline", name:"离线测试", available:false},
+  ];
+  await page.route("**/api/pe-chat?*", route => {
+    const query = new URL(route.request().url()).searchParams;
+    return route.fulfill({json: query.has("info") ? {providers, default_id:"local"} :
+      query.has("list") ? {sessions:[]} : {revision:0, messages:[]}});
+  });
+  await page.goto(origin + "/pe-chat");
+  const provider = page.getByRole("combobox", {name:"选择对话模型"});
+  await provider.filter({hasText:"本地测试"}).waitFor();
+  assert.equal((await provider.boundingBox()).height, 36);
+  assert.equal(await provider.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(244, 244, 245)");
+  await provider.click();
+  assert.ok(await page.getByRole("option", {name:"离线测试"}).isDisabled());
+  const cloud = page.getByRole("option", {name:/云端测试/});
+  await cloud.click();
+  await page.waitForFunction(() => document.activeElement.matches(".pe-chat-form textarea"));
+  await provider.click();
+  await cloud.click();
+  await page.waitForFunction(() => document.activeElement.matches(".pe-chat-form textarea"));
+  assert.equal(await page.evaluate(() => localStorage.getItem("lumina.pe-chat.provider")), "cloud");
+
   await page.goto(origin + "/image-reader");
   await page.locator("#drop").evaluate(target => {
     const dataTransfer = new DataTransfer();

@@ -147,47 +147,6 @@ html body[data-lumina-page] [data-slot="tabs-list"] button[data-state="active"] 
   color: var(--ui-foreground);
   box-shadow: 0 1px 3px #0002;
 }
-body .shortcuts .home-shortcut {
-  padding: 0;
-  gap: 0;
-  background: var(--ui-card);
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  box-shadow: none;
-}
-body .shortcuts .home-shortcut a {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  height: auto;
-  padding: 8px 10px;
-  gap: 10px;
-  border: 0;
-  background: transparent;
-  color: var(--ui-foreground);
-}
-body .shortcuts .home-shortcut a:hover {
-  background: var(--ui-muted);
-}
-body .home-shortcut span {
-  min-width: 0;
-}
-body .home-shortcut small {
-  font-size: 11px;
-  display: block;
-  white-space: normal;
-}
-body .home-shortcut svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-body .home-shortcut svg:last-child {
-  margin-left: auto;
-  width: 13px;
-  color: var(--ui-muted-text);
-}
 body [data-slot]:focus-visible {
   outline: 2px solid var(--ui-ring);
   outline-offset: 2px;
@@ -258,7 +217,7 @@ html body[data-lumina-page] :is(input,textarea,button,select,[data-slot]) { font
 html body[data-lumina-page] :is([data-slot=button],[data-slot=select-trigger],[data-slot=tabs-trigger]) { font-size:var(--ui-control); font-weight:400; }
 html body[data-lumina-page] textarea[data-slot=textarea] { font-size:var(--ui-body); font-weight:400; }
 html body[data-lumina-page] #simple-title { font-size:var(--ui-heading); font-weight:600; }
-body[data-lumina-page] :is(input[type=number],progress,output,.statusline,.hardware-stat) { font-variant-numeric:tabular-nums; }
+body[data-lumina-page] :is(input[type=number],progress,output,.hardware-stat) { font-variant-numeric:tabular-nums; }
 
 html body[data-lumina-page] :is(.primary,#submit)[data-slot=button] { font-weight:500; }
 

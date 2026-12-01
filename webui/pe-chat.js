@@ -4,7 +4,7 @@
   if (!standalone && (!sidebar || document.getElementById('pe-chat-toggle'))) return;
   const toggle = document.createElement('button');
   toggle.id = 'pe-chat-toggle'; toggle.type = 'button'; toggle.className = 'rail-button';
-  toggle.dataset.tooltip = '自由对话'; toggle.setAttribute('aria-label', '自由对话');
+  toggle.dataset.tooltip = 'LuminaGPT'; toggle.setAttribute('aria-label', 'LuminaGPT');
   toggle.setAttribute('aria-controls', 'pe-chat-panel'); toggle.setAttribute('aria-expanded', 'false');
   toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg>';
   if (!standalone) {
@@ -15,18 +15,18 @@
   }
   const layout = document.createElement('div'); layout.className = 'pe-layout';
   layout.innerHTML = `<aside class="pe-sidebar" aria-label="对话导航">
-    <div class="pe-sidebar-head"><a class="pe-brand" href="/">自由对话</a><button type="button" class="pe-icon" data-search aria-label="搜索对话标题" title="搜索对话标题"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><button type="button" class="pe-icon" data-collapse aria-label="收起侧栏" title="收起侧栏"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+    <div class="pe-sidebar-head"><a class="pe-brand" href="/">LuminaGPT</a><button type="button" class="pe-icon" data-search aria-label="搜索对话标题" title="搜索对话标题"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><button type="button" class="pe-icon" data-collapse aria-label="收起侧栏" title="收起侧栏"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
     <button type="button" class="pe-compose" data-compose><svg viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M16 3l5 5-9 9-6 1 1-6Z"/></svg>新建对话</button>
     <input class="pe-history-search" type="search" placeholder="搜索对话标题" aria-label="搜索对话标题" hidden>
     <p class="pe-sidebar-label">对话记录</p><nav class="pe-history" aria-label="会话列表"></nav>
     <div class="pe-sidebar-foot"><span class="pe-avatar">L</span><div>LuminaUI<small>本机创作空间</small></div><a href="/" aria-label="返回首页" title="返回首页">↗</a></div>
   </aside>`;
   const panel = document.createElement('main'); panel.id = 'pe-chat-panel'; panel.className = 'is-empty';
-  panel.setAttribute('aria-label', '自由对话 对话');
+  panel.setAttribute('aria-label', 'LuminaGPT 对话');
   panel.innerHTML = `<header class="pe-topbar"><button type="button" class="pe-icon pe-expand" aria-label="展开侧栏" title="展开侧栏"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><div class="pe-modes" role="group" aria-label="对话视图"><button type="button" data-view="chat" aria-pressed="true">对话</button><button type="button" data-view="drafts" aria-pressed="false">草稿</button></div><button type="button" class="pe-icon" data-refresh aria-label="刷新记录" title="刷新记录"><svg viewBox="0 0 24 24"><path d="M20 7a8 8 0 1 0 1 7M20 3v5h-5"/></svg></button></header>
     <div class="pe-chat-messages" role="log" aria-label="聊天记录" aria-live="polite"></div>
     <section class="pe-composer-area"><h1 class="pe-welcome">今天想创作什么？</h1>
-    <div class="pe-selected-references" aria-label="本次参考提示词" hidden></div><div class="pe-attachments" hidden></div><div class="pe-mode-chip" hidden></div><input class="pe-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><form class="pe-chat-form"><div class="pe-add-wrap"><button type="button" class="pe-add" title="添加" aria-label="添加" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pe-add-menu" hidden><p>添加</p><button type="button" data-add="image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>添加图片</span></button><button type="button" data-add="reverse"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><circle cx="11" cy="11" r="4"/><path d="m14 14 4 4"/></svg><span>图片反推</span></button><button type="button" data-add="reference"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5ZM9 8h6M9 12h6M9 16h4"/></svg><span>引用提示词</span></button></div></div><textarea aria-label="发给 自由对话 的消息" maxlength="20000" placeholder="询问 自由对话" rows="1"></textarea><details class="pe-model-picker"><summary aria-label="选择对话模型"><span class="pe-model">选择模型</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><div class="pe-model-options" role="group" aria-label="可用对话模型"></div></details><button type="submit" aria-label="发送消息" title="发送消息">↑</button></form>
+    <div class="pe-selected-references" aria-label="本次参考提示词" hidden></div><div class="pe-attachments" hidden></div><div class="pe-mode-chip" hidden></div><input class="pe-image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><form class="pe-chat-form"><div class="pe-add-wrap"><button type="button" class="pe-add" title="添加" aria-label="添加" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="pe-add-menu" hidden><p>添加</p><button type="button" data-add="image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>添加图片</span></button><button type="button" data-add="reverse"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><circle cx="11" cy="11" r="4"/><path d="m14 14 4 4"/></svg><span>图片反推</span></button><button type="button" data-add="reference"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5ZM9 8h6M9 12h6M9 16h4"/></svg><span>引用提示词</span></button></div></div><textarea aria-label="发给 LuminaGPT 的消息" maxlength="20000" placeholder="询问 LuminaGPT" rows="1"></textarea><div class="pe-model-picker"><select aria-label="选择对话模型" data-placeholder="选择模型"></select></div><button type="submit" aria-label="发送消息" title="发送消息">↑</button></form>
     <div class="pe-suggestions"><button type="button" data-suggestion="帮我构思一个有电影感的画面，先和我讨论场景、光线和构图。"><span>✧</span>一起构思一个画面</button><button type="button" data-suggestion="我想参考提示词库里的提示词写一份新草稿，请先询问我要参考哪一个。"><span>▤</span>参考已有提示词，写一份新草稿</button></div>
     <div class="pe-chat-status" role="status"></div><p class="pe-composer-note">Enter 发送 · Shift + Enter 换行 · 记录保存在本机</p></section>`;
   layout.append(panel); document.body.append(layout);
@@ -44,7 +44,22 @@
   const readLocal=(key,fallback='')=>{try{return localStorage.getItem(key)??fallback;}catch{return fallback;}};
   const writeLocal=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
   let selectedProvider=readLocal('lumina.pe-chat.provider',''), providers=[];
-  const modelPicker=panel.querySelector('.pe-model-picker');
+  const modelPicker = panel.querySelector('.pe-model-picker select');
+  window.LuminaUI.mountSelect(modelPicker, {
+    popupClass: 'pe-model-options',
+    placement: () => panel.matches('.is-empty:not(.drafts-mode)') ? 'bottom' : 'top',
+    align: 'end',
+    onOpen: loadModel,
+    onReselect: rememberProvider,
+    focusAfterSelection: input,
+  });
+  modelPicker.onchange = rememberProvider;
+  function rememberProvider() {
+    delete modelPicker.dataset.display;
+    selectedProvider = modelPicker.value;
+    writeLocal('lumina.pe-chat.provider', selectedProvider);
+    modelPicker.title = providers.find(provider => provider.id === selectedProvider)?.model || '';
+  }
   const draftKey=id=>'lumina.pe-chat.draft.'+id;
   function persistInput(){if(currentId)writeLocal(draftKey(currentId),input.value);}
   function persistPosition(){if(currentId&&loaded)writeLocal('lumina.pe-chat.scroll.'+currentId,String(list.scrollTop));}
@@ -60,7 +75,7 @@
     }
     const response=await fetch('/api/pe-chat'+query,{method,headers,cache:'no-store',...(data?{body:JSON.stringify(data)}:{})});
     let result;try{result=await response.json();}catch{throw Error(response.status===404?'对话已删除或不存在':'服务返回异常，请重试');}
-    if(!response.ok)throw Error(result.error||'自由对话 请求失败');
+    if(!response.ok)throw Error(result.error||'LuminaGPT 请求失败');
     return result;
   }
   function controls() {
@@ -68,7 +83,10 @@
     const pending = state.messages.some(m => m.status === 'pending');
     send.disabled = stopping || !loaded || (busy&&!pending) || (!pending&&!busy&&!input.value.trim()&&!attachment)||uploading;
     send.innerHTML = stopping||busy&&!pending?'···':pending?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor" stroke="none"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>';
-    for(const b of modelPicker.querySelectorAll('button'))b.disabled=busy||pending||b.dataset.available!=='true';
+    for (const option of modelPicker.options) {
+      const disabled = busy || pending || option.dataset.available !== 'true';
+      if (option.disabled !== disabled) option.disabled = disabled;
+    }
     send.setAttribute('aria-label',pending?'停止回复':'发送消息');send.title=pending?'停止回复':'发送消息';
     input.style.height = 'auto';input.style.height = Math.min(144,Math.max(26,input.scrollHeight))+'px';
     refresh.disabled = busy;
@@ -78,6 +96,7 @@
     b.onclick = action; return b;
   }
   const history = layout.querySelector('.pe-history'), search = layout.querySelector('.pe-history-search');
+  window.LuminaUI.mountSearchField(search);
   function setView(view) {
     panel.classList.toggle('drafts-mode', view === 'drafts');
     for (const tab of panel.querySelectorAll('[data-view]')) tab.setAttribute('aria-pressed', String(tab.dataset.view === view));
@@ -93,30 +112,31 @@
       const item=button(row.title,()=>selectSession(row.id));item.className='pe-session-title';item.title=row.title;item.setAttribute('aria-current',String(row.id===currentId));
       const marker=document.createElement('small');marker.textContent=row.pending||sending.has(row.id)?'回复中':row.pinned?'置顶':'';item.append(marker);
       const menu=document.createElement('details');menu.className='pe-session-menu';const summary=document.createElement('summary');summary.textContent='···';summary.setAttribute('aria-label','管理对话：'+row.title);menu.append(summary);
-      const actions=document.createElement('div');actions.append(button('重命名',()=>manageSession(row,'rename')),button(row.pinned?'取消置顶':'置顶',()=>manageSession(row,'pin')),button('删除',()=>manageSession(row,'delete')));menu.append(actions);
-      menu.addEventListener('toggle',()=>{if(menu.open)for(const other of history.querySelectorAll('details'))if(other!==menu)other.open=false;});
+      const actions=document.createElement('div');actions.append(button('重命名',()=>manageSession(row,'rename')),button(row.pinned?'取消置顶':'置顶',()=>manageSession(row,'pin')),button('删除',()=>manageSession(row,'delete',summary)));menu.append(actions);
       host.append(item,menu);history.append(host);
     }
   }
-  document.addEventListener('pointerdown',event=>{for(const menu of history.querySelectorAll('details[open]'))if(!menu.contains(event.target))menu.open=false;});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of history.querySelectorAll('details[open]')){menu.open=false;menu.querySelector('summary').focus();}});
-  function askSession(row,rename){
+  window.LuminaUI.bindDisclosureMenus(history, '.pe-session-menu', document);
+  function askSessionName(row){
     return new Promise(resolve=>{
       const dialog=document.createElement('dialog');dialog.className='pe-session-dialog';dialog.setAttribute('aria-labelledby','session-dialog-title');
       const form=document.createElement('form');form.method='dialog';
-      const title=document.createElement('h2');title.id='session-dialog-title';title.textContent=rename?'重命名对话':'删除对话？';
-      const note=document.createElement('p');note.textContent=rename?'为这段创作取一个容易找到的名字。':'将删除“'+row.title+'”及其聊天记录。已保存到提示词库的提示词不受影响。';
+      const title=document.createElement('h2');title.id='session-dialog-title';title.textContent='重命名对话';
+      const note=document.createElement('p');note.textContent='为这段创作取一个容易找到的名字。';
       const field=document.createElement('input');field.value=row.title;field.maxLength=100;field.required=true;field.setAttribute('aria-label','对话名称');
-      const actions=document.createElement('div');actions.className='pe-dialog-actions';const cancel=button('取消',()=>dialog.close());const confirm=document.createElement('button');confirm.type='submit';confirm.textContent=rename?'保存':'删除对话';confirm.className=rename?'primary':'danger';actions.append(cancel,confirm);
-      form.append(title,note);if(rename)form.append(field);form.append(actions);dialog.append(form);document.body.append(dialog);
-      let value=null;form.onsubmit=e=>{e.preventDefault();if(rename&&!field.value.trim()){field.focus();return;}value=rename?field.value.trim():true;dialog.close();};
-      dialog.addEventListener('close',()=>{dialog.remove();resolve(value);},{once:true});dialog.showModal();if(rename){field.focus();field.select();}else cancel.focus();
+      const actions=document.createElement('div');actions.className='pe-dialog-actions';const cancel=button('取消',()=>dialog.close());const confirm=document.createElement('button');confirm.type='submit';confirm.textContent='保存';confirm.className='primary';actions.append(cancel,confirm);
+      form.append(title,note,field,actions);dialog.append(form);document.body.append(dialog);
+      let value=null;form.onsubmit=e=>{e.preventDefault();if(!field.value.trim()){field.focus();return;}value=field.value.trim();dialog.close();};
+      dialog.addEventListener('close',()=>{dialog.remove();resolve(value);},{once:true});dialog.showModal();field.focus();field.select();
     });
   }
-  async function manageSession(row,action){
+  async function manageSession(row,action,trigger){
     for(const menu of history.querySelectorAll('details'))menu.open=false;
-    let title;if(action==='rename'){title=await askSession(row,true);if(!title)return;}
-    if(action==='delete'&&!await askSession(row,false))return;
+    let title;if(action==='rename'){title=await askSessionName(row);if(!title)return;}
+    if (action === 'delete' && !await window.LuminaUI.confirmAction(
+      '将删除“' + row.title + '”及其聊天记录。已保存到提示词库的提示词不受影响。',
+      trigger, '删除', '删除对话？', '删除对话',
+    )) return;
     try{
       const data=await apiCall('POST',{action,session_id:row.id,...(title?{title}:{}),...(action==='pin'?{pinned:!row.pinned}:{})});sessions=data.sessions;
       if(action==='delete'){
@@ -164,7 +184,7 @@
       const response=await fetch('/api/prompts',{cache:'no-store'});if(!response.ok)throw Error('无法读取提示词库');const rows=await response.json();if(currentId!==sid)return;
       const chosen=new Map(selectedReferences.map(r=>[r.id,r]));const dialog=document.createElement('dialog');dialog.className='pe-session-dialog pe-reference-picker';
       const title=document.createElement('h2');title.textContent='参考提示词';const note=document.createElement('p');note.textContent='最多选择 4 个。未选择时，助手会按对话自动查找参考。';
-      const searchBox=document.createElement('input');searchBox.type='search';searchBox.placeholder='搜索标题、标签或摘要';searchBox.setAttribute('aria-label','搜索参考提示词');const choices=document.createElement('div');choices.className='pe-reference-choices';
+      const searchBox=document.createElement('input');window.LuminaUI.mountSearchField(searchBox);searchBox.placeholder='搜索标题、标签或摘要';searchBox.setAttribute('aria-label','搜索参考提示词');const choices=document.createElement('div');choices.className='pe-reference-choices';
       const renderChoices=()=>{choices.replaceChildren();const matches=rows.filter(r=>[r.title,r.card_summary,...(r.tags||[])].join(' ').toLowerCase().includes(searchBox.value.toLowerCase()));if(!matches.length){const empty=document.createElement('p');empty.textContent='没有匹配的提示词';choices.append(empty);}for(const row of matches.slice(0,100)){const option=button(row.title||'未命名提示词',()=>{if(chosen.has(row.id))chosen.delete(row.id);else if(chosen.size<4)chosen.set(row.id,{id:row.id,title:row.title});renderChoices();});option.setAttribute('aria-pressed',String(chosen.has(row.id)));option.disabled=!chosen.has(row.id)&&chosen.size>=4;choices.append(option);}};
       const actions=document.createElement('div');actions.className='pe-dialog-actions';actions.append(button('取消',()=>dialog.close()),button('使用所选参考',()=>{if(currentId===sid){selectedReferences=[...chosen.values()];writeLocal('lumina.pe-chat.references.'+sid,JSON.stringify(selectedReferences));renderSelectedReferences();}dialog.close();}));
       dialog.append(title,note,searchBox,choices,actions);document.body.append(dialog);searchBox.oninput=renderChoices;renderChoices();dialog.addEventListener('close',()=>{dialog.remove();panel.querySelector('.pe-add').focus();},{once:true});dialog.showModal();searchBox.focus();
@@ -172,7 +192,7 @@
   };
   const addButton=panel.querySelector('.pe-add'),addMenu=panel.querySelector('.pe-add-menu'),fileInput=panel.querySelector('.pe-image-file');
   function closeAdd(){addMenu.hidden=true;addButton.setAttribute('aria-expanded','false');}
-  addButton.onclick=()=>{addMenu.hidden=!addMenu.hidden;addButton.setAttribute('aria-expanded',String(!addMenu.hidden));modelPicker.open=false;};
+  addButton.onclick=()=>{addMenu.hidden=!addMenu.hidden;addButton.setAttribute('aria-expanded',String(!addMenu.hidden));};
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pe-add-wrap'))closeAdd();});
   addMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeAdd();addButton.focus();}});
   function saveAttachment(){writeLocal('lumina.pe-chat.attachment.'+currentId,JSON.stringify(attachment));writeLocal('lumina.pe-chat.mode.'+currentId,imageMode?'image':'chat');}
@@ -180,7 +200,7 @@
     const tray=panel.querySelector('.pe-attachments'),chip=panel.querySelector('.pe-mode-chip');tray.replaceChildren();tray.hidden=!attachment;chip.replaceChildren();chip.hidden=!imageMode;
     if(attachment){const img=document.createElement('img');img.src='/api/pe-chat/images/'+attachment.id;img.alt='本次参考图片';const remove=button('×',()=>{attachment=null;saveAttachment();renderAttachment();controls();});remove.setAttribute('aria-label','移除图片');tray.append(img,remove);}
     if(imageMode){const cancel=button('图片反推 ×',()=>{imageMode=false;saveAttachment();renderAttachment();});cancel.setAttribute('aria-label','退出图片反推模式');chip.append(cancel);}
-    input.placeholder=imageMode?'添加图片，补充你想反推的内容':'询问 自由对话';
+    input.placeholder=imageMode?'添加图片，补充你想反推的内容':'询问 LuminaGPT';
   }
   for(const item of addMenu.querySelectorAll('button'))item.onclick=()=>{closeAdd();if(item.dataset.add==='reference'){chooseReferences();return;}if(item.dataset.add==='reverse'){imageMode=true;saveAttachment();renderAttachment();if(attachment){input.focus();return;}}fileInput.click();};
   async function addImage(file){
@@ -200,29 +220,37 @@
     finally{uploading=false;controls();}
   }
   fileInput.onchange=()=>{addImage(fileInput.files[0]);fileInput.value='';};
-  panel.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy';}});
-  panel.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();if(e.dataTransfer.files.length>1){status.textContent='每条消息请添加一张参考图片。';return;}addImage(e.dataTransfer.files[0]);}});
+  window.LuminaUI.bindDropZone(panel, {
+    activeClass: 'pe-file-drag',
+    accepts: data => data.types.includes('Files'),
+    receive: data => {
+      if (data.files.length > 1) {
+        status.textContent = '每条消息请添加一张参考图片。';
+        return;
+      }
+      return addImage(data.files[0]);
+    },
+  });
   input.addEventListener('paste',e=>{const image=[...e.clipboardData.items].find(item=>item.type.startsWith('image/'));if(image){e.preventDefault();addImage(image.getAsFile());}});
   async function stopCurrent(){
     const sid=currentId,target=state.messages.find(m=>m.status==='pending');if(!target||stopping)return;stopping=true;controls();
     try{await apiCall('POST',{action:'stop',session_id:sid,target_id:target.id});if(currentId===sid)status.textContent='正在停止回复…';}catch(e){if(currentId===sid)status.textContent=e.message;}finally{stopping=false;controls();load();}
   }
-  function renderModels(){
-    const label=panel.querySelector('.pe-model'),host=panel.querySelector('.pe-model-options');host.replaceChildren();
-    const active=providers.find(p=>p.id===selectedProvider);label.textContent=active?.name||active?.model||active?.label||'选择模型';label.title=active?.model||'';
-    for(const provider of providers){
-      const option=button('',()=>{selectedProvider=provider.id;writeLocal('lumina.pe-chat.provider',selectedProvider);renderModels();modelPicker.open=false;input.focus();});
-      option.dataset.available=String(provider.available);option.setAttribute('aria-pressed',String(provider.id===selectedProvider));
-      const title=document.createElement('strong');title.textContent=provider.name||provider.model||provider.label;
-      option.title=provider.model+' · '+provider.description;
-      option.append(title);
-      if(provider.kind==='cloud'||provider.id==='deepseek'){
-        option.classList.add('is-cloud');
-        const cloud=document.createElement('span');cloud.className='pe-model-cloud';cloud.setAttribute('role','img');cloud.setAttribute('aria-label','云端模型');cloud.title='云端模型';
-        cloud.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.6-1.5A4.8 4.8 0 0 0 7 18Z"/></svg>';option.append(cloud);
+  function renderModels() {
+    delete modelPicker.dataset.display;
+    const choices = providers.map(provider => {
+      const option = new Option(provider.name || provider.model || provider.label, provider.id);
+      option.title = provider.model + ' · ' + provider.description;
+      option.dataset.available = String(provider.available);
+      if (provider.kind === 'cloud' || provider.id === 'deepseek') {
+        option.dataset.icon = 'cloud';
+        option.dataset.iconLabel = '云端模型';
       }
-      host.append(option);
-    }
+      return option;
+    });
+    modelPicker.replaceChildren(...choices);
+    modelPicker.value = selectedProvider;
+    modelPicker.title = providers.find(p => p.id === selectedProvider)?.model || '';
     controls();
   }
   let modelGuideShown=false;
@@ -260,11 +288,8 @@
   async function loadModel(){
     try{const data=await apiCall('GET',undefined,'?info=1');providers=data.providers||[{id:'deepseek',label:'DeepSeek',model:data.model||'',available:!!data.configured,description:'云端'},{id:'qwen',label:'Qwen',model:'Qwen3.5-4B',available:false,description:'后端更新后可用'}];
       if(!providers.some(p=>p.id===selectedProvider&&p.available))selectedProvider=providers.find(p=>p.id===data.default_id&&p.available)?.id||providers.find(p=>p.available)?.id||'';renderModels();guideModelSetup();
-    }catch{panel.querySelector('.pe-model').textContent='模型离线';}
+    }catch{modelPicker.dataset.display = '模型离线';}
   }
-  document.addEventListener('pointerdown',e=>{if(!modelPicker.contains(e.target))modelPicker.open=false;});
-  modelPicker.addEventListener('toggle',()=>{if(modelPicker.open)loadModel();});
-  modelPicker.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();modelPicker.open=false;modelPicker.querySelector('summary').focus();}});
   async function branchMessage(message,edit){
     if(branching)return;
     const sid=currentId,revision=state.revision;const source=message.role==='user'?message:state.messages.find(m=>m.id===message.reply_to);if(!source)return;
@@ -291,11 +316,11 @@
     list.replaceChildren();
     panel.classList.toggle('is-empty', !state.messages.length);
     renderHistory();
-    if (!state.messages.some(m => m.draft)) { const empty=document.createElement('div');empty.className='pe-no-drafts';empty.textContent='还没有草稿。和 自由对话 讨论一个想法后，可以在这里查看。';list.append(empty); }
+    if (!state.messages.some(m => m.draft)) { const empty=document.createElement('div');empty.className='pe-no-drafts';empty.textContent='还没有草稿。和 LuminaGPT 讨论一个想法后，可以在这里查看。';list.append(empty); }
     for (const m of state.messages) {
       const article = document.createElement('article'); article.className = 'pe-chat-message ' + m.role;article.id='pe-message-'+state.messages.indexOf(m);article.dataset.hasDraft=String(!!m.draft);article.dataset.messageId=m.id;
       const label = document.createElement('small'); label.className = 'pe-chat-role';
-      label.textContent = (m.role === 'user' ? '你' : '自由对话') + ' · ' + new Date(m.created_at).toLocaleString();
+      label.textContent = (m.role === 'user' ? '你' : 'LuminaGPT') + ' · ' + new Date(m.created_at).toLocaleString();
       if(m.model)label.title='本条回复使用 '+m.model;
       const text = document.createElement('div'); text.className = 'pe-chat-text'; text.textContent = m.content;
       article.append(label, text);
@@ -388,7 +413,7 @@
       reviewMessageId=messageId;reviewSessionId=currentId;
       if(draft.id){const response=await fetch('/api/prompts',{cache:'no-store'});if(!response.ok)throw Error('无法读取已保存提示词，请稍后重试');const row=(await response.json()).find(r=>r.id===draft.id);if(row)draft=row;else{draft={title:draft.title,prompt:draft.prompt};status.textContent='原提示词已删除，将保存为新提示词。';}}
       reviewKey = Array.from(crypto.getRandomValues(new Uint8Array(12)), n => n.toString(16).padStart(2, '0')).join('');
-      sessionStorage.setItem('lumina-reader-draft:' + reviewKey, JSON.stringify({...draft,source_label:'自由对话'}));
+      sessionStorage.setItem('lumina-reader-draft:' + reviewKey, JSON.stringify({...draft,source_label:'LuminaGPT'}));
       reviewFocus = document.activeElement;
       frame.src = (location.protocol === 'file:' ? 'index.html' : '/workbench') + '?reader_draft=' + reviewKey;
       review.showModal();

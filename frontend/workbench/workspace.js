@@ -62,7 +62,6 @@
       '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15 3v18M18 8v8"/>',
     settings:
       '<path d="M4 6h16M4 12h16M4 18h16"/><rect x="7" y="4" width="4" height="4" rx="1" fill="#171717"/><rect x="14" y="10" width="4" height="4" rx="1" fill="#171717"/><rect x="7" y="16" width="4" height="4" rx="1" fill="#171717"/>',
-    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
     fit: '<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/><rect x="7" y="7" width="10" height="10" rx="2"/>',
     pointer: '<path d="m5 3 3 17 4-6 7-2z"/>',
   };
@@ -73,14 +72,9 @@
   function mountDrawerSearch(container) {
     const input = container.querySelector("input");
     container.classList.add("drawer-search");
-    input.type = "search";
-    input.autocomplete = "off";
-    input.spellcheck = false;
     const control = document.createElement("div");
     control.className = "drawer-search-control";
-    control.dataset.slot = "search-field";
-    control.innerHTML = icon("search");
-    control.append(input);
+    window.LuminaUI.mountSearchField(input, control);
     container.replaceChildren(control);
   }
   window.mountDrawerSearch = mountDrawerSearch;
@@ -163,7 +157,6 @@
     '<div class="models-heading"><b>模型库</b><button type="button" aria-label="刷新模型库">' +
     icon("refresh") +
     '</button></div><div class="asset-search">' +
-    icon("search") +
     '<input aria-label="搜索模型" placeholder="搜索模型…"></div><div class="models-list"></div>';
   mountDrawerSearch(modelsPanel.querySelector(".asset-search"));
   document.body.append(modelsPanel);
@@ -464,7 +457,6 @@
   promptsPanel.setAttribute("aria-label", "提示词库");
   promptsPanel.innerHTML =
     '<div class="models-heading"><b>提示词库</b><button type="button" aria-label="关闭提示词库">×</button></div><div class="asset-search">' +
-    icon("search") +
     '<input aria-label="搜索提示词" placeholder="搜索提示词…"></div><p class="help prompt-library-status" role="status"></p><div class="prompt-list"></div>';
   const newPromptBar = document.createElement("div");
   newPromptBar.className = "prompt-create-bar";
@@ -750,35 +742,31 @@
       };
       const actions = document.createElement("div");
       actions.className = "prompt-card-actions";
-      for (const name of ["应用"]) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "secondary";
-        b.textContent = name;
-        b.onclick = async () => {
-          try {
-            if (name === "应用") {
-              if (window.promptSelection) window.promptSelection.apply(row);
-              else {
-                const field = document.getElementById("prompt");
-                field.value = row.prompt;
-                field.dispatchEvent(new Event("input", { bubbles: true }));
-              }
-              const usage = await api(
-                "/api/prompts/" + encodeURIComponent(row.id) + "/use",
-                { method: "POST" },
-              );
-              row.last_used_at = usage.last_used_at;
-              renderPrompts();
-              promptStatus.textContent = "";
-            } else if (name === "编辑") openPromptComposer(row);
-            else await persistPrompts(promptCollection.rows.filter((p) => p !== row));
-          } catch (e) {
-            promptStatus.textContent = e.message;
+      const reuse = document.createElement("button");
+      reuse.type = "button";
+      reuse.title = "复用提示词";
+      reuse.setAttribute("aria-label", "复用提示词：" + row.title);
+      reuse.append(window.LuminaUI.createReuseIcon());
+      reuse.onclick = async () => {
+        try {
+          if (window.promptSelection) window.promptSelection.apply(row);
+          else {
+            const field = document.getElementById("prompt");
+            field.value = row.prompt;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
           }
-        };
-        actions.append(b);
-      }
+          const usage = await api(
+            "/api/prompts/" + encodeURIComponent(row.id) + "/use",
+            { method: "POST" },
+          );
+          row.last_used_at = usage.last_used_at;
+          renderPrompts();
+          promptStatus.textContent = "";
+        } catch (e) {
+          promptStatus.textContent = e.message;
+        }
+      };
+      actions.append(reuse);
       const copy = document.createElement("div");
       copy.className = "prompt-card-copy";
       copy.append(heading, preview);
@@ -789,19 +777,14 @@
           tagLine.className = "prompt-card-tags";
           tagLine.setAttribute("aria-label", "标签");
           if (window.promptRatings.visible(row)) {
-            const ratingTag = document.createElement("span");
-            ratingTag.className =
-              "prompt-card-tag " + window.promptRatings.tagClass(row);
-            ratingTag.textContent = window.promptRatings.label(row);
+            const ratingTag = window.promptRatings.badge(row);
             ratingTag.title =
               "内容分级 · " +
               (row.content_rating.reason || window.promptRatings.label(row));
             tagLine.append(ratingTag);
           }
           for (const value of tagValues) {
-            const tag = document.createElement("span");
-            tag.className = "prompt-card-tag";
-            tag.textContent = value;
+            const tag = window.LuminaUI.badge(value, "prompt-card-tag");
             tag.title = value;
             tagLine.append(tag);
           }
@@ -883,9 +866,14 @@
   resourceSearchRow(promptContent, newPromptButton);
   newPromptBar.remove();
   const sourceCard = document.createElement("article");
-  sourceCard.className = "resource-workflow";
-  sourceCard.innerHTML =
-    '<strong>小红书热门美图 Wildcard 提示词库</strong><p class="workflow-purpose">英文写实摄影提示词</p><dl><dt>内容介绍</dt><dd>FRAME 收录摄影与创意提示词。从英文人像范例里挑一组姿态、妆发和场景描写，用在你的下一张图里。</dd><dt>网站</dt><dd><a href="https://frame.coffmetoer.tech/" target="_blank" rel="noopener noreferrer">frame.coffmetoer.tech ↗</a></dd></dl>';
+  sourceCard.className = "resource-workflow prompt-source-card";
+  sourceCard.innerHTML = `
+    <h3>小红书热门美图 Wildcard 提示词库</h3>
+    <p>从英文写实人像摄影范例中，挑选适合画面的姿态、妆发和场景描写。</p>
+    <div class="prompt-source-site">
+      <span>FRAME</span>
+      <a href="https://frame.coffmetoer.tech/" target="_blank" rel="noopener noreferrer">frame.coffmetoer.tech</a>
+    </div>`;
   promptList.prepend(sourceCard);
   const filterButton = document.createElement("button");
   filterButton.type = "button";
@@ -985,7 +973,6 @@
   modelsPanel.querySelector(".models-heading").remove();
   workflowContent.innerHTML =
     '<div class="asset-search">' +
-    icon("search") +
     '<input aria-label="搜索工作流" placeholder="搜索工作流…"></div><div class="resource-workflow-list"></div>';
   mountDrawerSearch(workflowContent.querySelector(".asset-search"));
   resourceSearchRow(workflowContent);

@@ -25,9 +25,9 @@ function attachCloseBehavior(win,{preview,tabs}){
     },
     ensureTray:()=>{
       if(tray&&!tray.isDestroyed())return;
-      const created=new Tray(path.join(__dirname,'lumina.ico'));
+      const created=new Tray(path.join(__dirname,'lumina-lite-white.ico'));
       try{
-        created.setToolTip(preview?'LuminaUI · 桌面预览':'LuminaUI');
+        created.setToolTip(preview?'LuminaUI Lite · 桌面预览':'LuminaUI Lite');
         created.setContextMenu(Menu.buildFromTemplate([
           {label:'打开主窗口',click:()=>controller.restore()},
           {label:'设置',click:()=>{controller.restore();win.openSection(preview?pathToFileURL(path.join(__dirname,'web-preview/settings.html')).href+'#desktop':'http://127.0.0.1:18290/settings#desktop');}},

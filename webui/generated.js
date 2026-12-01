@@ -97,18 +97,20 @@ function render(){
  const rating=document.querySelector('[name=output-rating]:checked')?.value||'';
  const sort=document.querySelector('[name=output-sort]:checked')?.value||'recent';
  rows=allRows.filter(r=>(!query||[r.title,r.prompt,r.filename,r.model,...(r.tags||[])].join(' ').toLowerCase().includes(query))&&(!rating||r.content_rating?.level===rating)&&(!activeTags.size||(r.tags||[]).some(t=>activeTags.has(t))));
- if(sort==='title')rows.sort((a,b)=>(a.title||'').localeCompare(b.title||'','zh-CN',{numeric:true}));
+ if(sort==='title')rows.sort((a,b)=>window.LuminaUI.assetDisplayName(a).localeCompare(window.LuminaUI.assetDisplayName(b),'zh-CN',{numeric:true}));
  else rows.sort((a,b)=>(b.created||0)-(a.created||0));
- if(sort==='relevance'&&query)rows.sort((a,b)=>Number((b.title||'').toLowerCase().includes(query))-Number((a.title||'').toLowerCase().includes(query)));
+ if(sort==='relevance'&&query)rows.sort((a,b)=>Number(window.LuminaUI.assetDisplayName(b).toLowerCase().includes(query))-Number(window.LuminaUI.assetDisplayName(a).toLowerCase().includes(query)));
  total=rows.length;
  outputGallery.refresh();
- $('count').textContent=`共 ${allRows.length} 张 · 匹配 ${rows.length} 张`;$('status').textContent=rows.length?'':'没有匹配的输出。';
+ $('status').textContent=rows.length?'':'没有匹配的输出。';
  $('rating-label').textContent=({sfw:'G',r15:'R-15',nsfw:'R-18'})[rating]||'全部分级';$('sort-label').textContent={recent:'最近生成',title:'标题 A–Z',relevance:'搜索相关度'}[sort];$('filter-count').hidden=!activeTags.size;$('filter-count').textContent=activeTags.size;
 }
+
 function outputCard(row,index) {
+ const name = window.LuminaUI.assetDisplayName(row);
  const card=document.createElement('button');card.className='card';card.style.gridRowEnd='span 16';card.setAttribute('aria-label','查看生成图片 '+(index+1));
- const img=document.createElement('img');img.alt=row.title;img.loading='lazy';img.decoding='async';img.style.aspectRatio='3 / 4';img.onload=()=>{img.style.aspectRatio='auto';};img.onerror=()=>{img.alt='图片文件不可用';};img.src=row.url;
- const caption=document.createElement('span');caption.className='caption';const title=document.createElement('strong');title.textContent=row.title;const small=document.createElement('small');small.textContent=[stamp(row.created),row.model].filter(Boolean).join(' · ');caption.append(title,small);card.append(img,caption);window.luminaMediaMenu.bind(card,row);card.onclick=()=>openDetail(rows.indexOf(row),card);return card;
+ const img=document.createElement('img');img.alt=name;img.loading='lazy';img.decoding='async';img.style.aspectRatio='3 / 4';img.onload=()=>{img.style.aspectRatio='auto';};img.onerror=()=>{img.alt='图片文件不可用';};img.src=row.url;
+ const caption=document.createElement('span');caption.className='caption';const title=document.createElement('strong');title.textContent=title.title=name;const small=document.createElement('small');small.textContent=stamp(row.created);caption.append(title,small);card.append(img,caption);window.luminaMediaMenu.bind(card,row);card.onclick=()=>openDetail(rows.indexOf(row),card);return card;
 }
 
 function buildTags(){
@@ -222,7 +224,7 @@ document.addEventListener('lumina-media-deleted',event=>{
  const media=event.detail,identity=window.luminaMediaMenu.key(media),matches=row=>window.luminaMediaMenu.same(row,media),selected=detailRows[active],removed=matches(selected);
  allRows=allRows.filter(row=>!matches(row));rows=rows.filter(row=>!matches(row));signature='';total=rows.length;
  outputGallery.remove(identity);
- $('count').textContent=`共 ${allRows.length} 张 · 匹配 ${rows.length} 张`;$('status').textContent=rows.length?'':'没有匹配的输出。';buildTags();
+ $('status').textContent=rows.length?'':'没有匹配的输出。';buildTags();
  detailRows=detailRows.filter(row=>!matches(row));
  if(detail.open){
   if(removed){if(originalViewer.open)originalViewer.close();if(detailRows.length)show(Math.min(active,detailRows.length-1));else closeDetail();}

@@ -1,3 +1,6 @@
+import { bindDisclosureMenus } from "./disclosure-menus";
+import { mountSearchField } from "./search-field";
+
 export function collectionFilters(
   toolbar: HTMLElement,
   selected: Set<string>,
@@ -6,7 +9,7 @@ export function collectionFilters(
   const tags = toolbar.querySelector<HTMLElement>(".tag-options")!;
   const search = toolbar.querySelector<HTMLInputElement>(".tag-panel input[type=search]")!;
   const empty = toolbar.querySelector<HTMLElement>(".tag-panel p")!;
-  const menus = Array.from(toolbar.querySelectorAll("details"));
+  bindDisclosureMenus(toolbar, "details");
   function filter() {
     const query = search.value.trim().toLowerCase();
     let visible = 0;
@@ -16,6 +19,9 @@ export function collectionFilters(
     }
     empty.hidden = visible > 0;
   }
+  const librarySearch = toolbar.querySelector<HTMLInputElement>(".search input")!;
+  mountSearchField(librarySearch, librarySearch.parentElement!);
+  mountSearchField(search);
   search.oninput = filter;
   tags.onchange = event => {
     const input = event.target;
@@ -37,19 +43,6 @@ export function collectionFilters(
       render();
     };
   }
-  for (const menu of menus) menu.addEventListener("toggle", () => {
-    if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
-  });
-  document.addEventListener("pointerdown", event => {
-    for (const menu of menus) if (!menu.contains(event.target as Node)) menu.open = false;
-  });
-  toolbar.addEventListener("keydown", event => {
-    const menu = menus.find(item => item.open);
-    if (event.key === "Escape" && menu) {
-      menu.open = false;
-      menu.querySelector("summary")!.focus();
-    }
-  });
   return (entries: Iterable<readonly [string, number?]>) => {
     const fragment = document.createDocumentFragment();
     for (const [tag, count] of entries) {

@@ -1,3 +1,4 @@
+document.getElementById("lightbox-reuse").append(window.LuminaUI.createReuseIcon());
 const historyButton = document.getElementById("history-toggle"),
   historyDrawer = document.getElementById("history-drawer");
 function toggleHistory(open) {
@@ -28,21 +29,22 @@ function historyAssetCard(job) {
   const card = document.createElement("article");
   card.className = "history-card";
   card.classList.toggle("active", job.prompt_id === selected);
-  card.dataset.search = job.label || "";
+  const asset = job.images[0];
+  const assetName = window.LuminaUI.assetDisplayName(asset);
+  card.dataset.search = [assetName, job.label].filter(Boolean).join(' ');
 
-  const modelName = previewModeAndModel(job)[1] || job.label || "模型未知";
   const preview = document.createElement("button");
   preview.type = "button";
   preview.className = "asset-preview";
-  preview.setAttribute("aria-label", "预览图片：" + modelName);
+  preview.setAttribute("aria-label", "预览图片：" + assetName);
   preview.onclick = () => showLightbox(job.images[0].url, job);
 
   const info = document.createElement("div");
   info.className = "asset-info";
   const meta = document.createElement("div");
   meta.className = "asset-facts";
-  const model = document.createElement("span");
-  model.textContent = model.title = modelName;
+  const name = document.createElement("span");
+  name.textContent = name.title = assetName;
   const size = document.createElement("span");
   size.textContent = job.width && job.height ? job.width + " × " + job.height : "分辨率未知";
 
@@ -60,8 +62,8 @@ function historyAssetCard(job) {
   reuse.type = "button";
   reuse.className = "asset-reuse";
   reuse.title = "复用参数";
-  reuse.setAttribute("aria-label", "复用参数：" + modelName);
-  reuse.append($("lightbox-reuse").querySelector("svg").cloneNode(true));
+  reuse.setAttribute("aria-label", "复用参数：" + assetName);
+  reuse.append(window.LuminaUI.createReuseIcon());
   reuse.onclick = async () => {
     reuse.disabled = true;
     try {
@@ -72,7 +74,7 @@ function historyAssetCard(job) {
       reuse.disabled = false;
     }
   };
-  meta.append(model, size);
+  meta.append(name, size);
   info.append(meta, reuse);
   card.append(preview, info);
   return card;

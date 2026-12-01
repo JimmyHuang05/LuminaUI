@@ -17,6 +17,7 @@ export function confirmAction(
   trigger: HTMLElement,
   action = "确认",
   heading = "确认" + action,
+  confirmLabel = "确认",
 ) {
   if (pending) return Promise.resolve(false);
   pending = true;
@@ -45,7 +46,7 @@ export function confirmAction(
           if (!open) finish(false);
         }}
       >
-        <AlertDialogContent container={container}>
+        <AlertDialogContent container={container} onCloseAutoFocus={event => event.preventDefault()}>
           <AlertDialogHeader>
             <AlertDialogTitle>{heading}</AlertDialogTitle>
             <AlertDialogDescription>{description}</AlertDialogDescription>
@@ -55,7 +56,7 @@ export function confirmAction(
               取消
             </AlertDialogCancel>
             <AlertDialogAction onClick={() => finish(true)}>
-              确认
+              {confirmLabel}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

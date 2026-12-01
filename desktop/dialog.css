@@ -1,6 +1,76 @@
-:root{color-scheme:dark;font:13px 'Segoe UI','Microsoft YaHei',sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;color:#ddd}.backdrop{width:100%;height:100%;background:#0008;display:grid;place-items:center;padding:24px}#dialog{position:relative;width:min(460px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:#242424;border:1px solid #454545;border-radius:12px;box-shadow:0 24px 90px #0009;animation:appear .14s ease-out}#dialog[data-size=small]{width:min(380px,100%)}#dialog[data-size=large]{width:min(640px,100%)}#close{position:absolute;right:12px;top:10px;width:28px;height:28px;border:0;border-radius:5px;background:none;color:#888;font-size:22px;cursor:pointer}#close:hover{background:#353535;color:#eee}.content{display:flex;align-items:flex-start;gap:16px;padding:32px 30px 27px;overflow:auto;min-height:0}.copy{min-width:0;padding-top:1px}.eyebrow{font:9px 'Segoe UI',sans-serif;letter-spacing:1.7px;color:#727272;margin-bottom:11px}h1{font-size:17px;line-height:1.5;font-weight:550;color:#efefef;margin:0 20px 11px 0;overflow-wrap:anywhere}p{font-size:12px;line-height:1.9;color:#a5a5a5;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#symbol{flex-shrink:0;width:38px;height:38px;border:1px solid #4a4a4a;background:#303030;color:#c4c4c4;border-radius:10px;display:grid;place-items:center;margin-top:3px;font-size:21px;font-weight:400}#dialog[data-type=error] #symbol{color:#dea09f;background:#3b2828;border-color:#624141}#dialog[data-type=warning] #symbol{color:#ceb58a;background:#373127;border-color:#574b38}#dialog[data-type=success] #symbol{color:#aec4a6;background:#2c3529;border-color:#44513e}footer{border-top:1px solid #353535;background:#202020;border-radius:0 0 12px 12px;display:flex;justify-content:flex-end;gap:9px;padding:16px 22px;flex-wrap:wrap;flex-shrink:0}footer button{min-width:94px;max-width:100%;padding:9px 17px;border:1px solid #484848;border-radius:6px;font:inherit;font-size:12px;background:#2b2b2b;color:#ccc;cursor:pointer;overflow-wrap:anywhere}footer button:hover{background:#353535;border-color:#606060}footer button.primary{background:#d3d3d3;border-color:#d3d3d3;color:#202020}footer button.primary:hover{background:#eee}footer button.danger{background:#684242;border-color:#895656;color:#f2dddd}footer button.danger:hover{background:#795050}button:focus-visible{outline:2px solid #b3b3b3;outline-offset:3px}@keyframes appear{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:none}}@media(max-width:420px){.backdrop{padding:14px}.content{padding:28px 18px 22px;gap:12px}footer{padding:14px}footer button{flex:1}#symbol{width:30px;height:30px}h1{font-size:16px}}@media(prefers-reduced-motion:reduce){#dialog{animation:none}}
+:root {
+  color-scheme: light;
+  font: 13px/1.5 "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+}
 
-/* Hide focus outlines consistently across Lumina controls. */
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+[hidden] { display: none !important; }
 
+.backdrop {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 12px;
+}
 
-#dialog-check-label{display:flex;align-items:center;gap:8px;margin-top:20px;color:#bbb;font-size:12px;cursor:pointer}#dialog-checkbox{accent-color:#d3d3d3;width:15px;height:15px;margin:0}
+#dialog {
+  display: grid;
+  gap: 20px;
+  width: min(460px, 100%);
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--dialog-inset);
+}
+
+#dialog[data-size="small"] { width: min(380px, 100%); }
+#dialog[data-size="large"] { width: min(640px, 100%); }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#dialog-title { min-width: 0; overflow-wrap: anywhere; }
+
+#close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#close:hover { background: var(--ui-muted, #f4f4f5); }
+#dialog-detail { white-space: pre-line; }
+.dialog-choices {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 18px;
+  margin: 0;
+  white-space: normal;
+}
+.dialog-choices dt { font-weight: 600; color: var(--ui-foreground, #242426); }
+.dialog-choices dd { margin: 0; text-wrap: pretty; }
+
+#dialog-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  cursor: pointer;
+}
+#dialog-checkbox { width: 16px; height: 16px; margin: 0; accent-color: #27272a; }
+#actions button { cursor: pointer; }
+#dialog:has(.dialog-choices) #actions .cancel { margin-inline-end: auto; }
+
+@media (max-width: 420px) {
+  #dialog { padding: 18px; gap: 16px; }
+  .dialog-choices { column-gap: 12px; }
+}
+
+@media (max-width: 340px) {
+  #dialog:has(.dialog-choices) #actions { display: grid; grid-template-columns: 1fr; }
+  #dialog:has(.dialog-choices) #actions button { width: 100%; margin: 0; }
+}

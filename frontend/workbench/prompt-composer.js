@@ -568,7 +568,11 @@ function createPromptComposer({
       scheduleSave();
     };
     ratingField.append(ratingLabel, rating);
-    meta.append(ratingField);
+    const coverFacts = window.LuminaUI.coverParameters();
+    meta.append(ratingField, coverFacts.element);
+    const showCoverFacts = () => coverFacts.show(coverEditor.value());
+    showCoverFacts();
+    coverEditor.element.addEventListener("coverchange", showCoverFacts);
     const editorPanel = document.createElement("section");
     editorPanel.className = "composer-editor";
     const documentHeading = document.createElement("div");

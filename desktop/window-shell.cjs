@@ -7,14 +7,14 @@ const shellURL=pathToFileURL(path.join(__dirname,'titlebar.html')).href;
 const shells=new Map();
 const store=require('./tab-store.cjs');
 const {showAppDialog}=require('./app-dialog.cjs');
-function createShell({title='LuminaUI',partition,preview=false,loadTab}={}){
-  nativeTheme.themeSource='dark';
-  const win=new BrowserWindow({width:1480,height:940,minWidth:1000,minHeight:680,title,icon:path.join(__dirname,'lumina.ico'),backgroundColor:'#171717',
+function createShell({title='LuminaUI Lite',partition,preview=false,loadTab}={}){
+  nativeTheme.themeSource='light';
+  const win=new BrowserWindow({width:1480,height:940,minWidth:1000,minHeight:680,title,icon:path.join(__dirname,'lumina-lite-white.ico'),backgroundColor:'#ffffff',
     // Keep native window controls above the full-width 1px header divider.
-    titleBarStyle:'hidden',titleBarOverlay:{color:'#171717',symbolColor:'#aaa',height:TAB_HEIGHT-1},autoHideMenuBar:true,
+    titleBarStyle:'hidden',titleBarOverlay:{color:'#ffffff',symbolColor:'#434346',height:TAB_HEIGHT-1},autoHideMenuBar:true,
     webPreferences:{preload:path.join(__dirname,'titlebar-preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
   const file=path.join(__dirname,'data',preview?'sections-preview.json':'sections.json');
-  const sections=[{id:'home',name:'首页',route:'/',page:'home.html'},{id:'workbench',name:'工作台',route:'/workbench',page:'index.html'},{id:'resources',name:'资源库',route:'/resources',page:'resources.html'},{id:'image-reader',name:'图片反推',route:'/image-reader',page:'image-reader.html'},{id:'settings',name:'设置',route:'/settings',page:'settings.html',utility:true}];
+  const sections=[{id:'home',name:'首页',route:'/',page:'home.html'},{id:'workbench',name:'工作台',route:'/workbench',page:'index.html'},{id:'resources',name:'资源库',route:'/resources',page:'resources.html'},{id:'pe-chat',name:'LuminaGPT',route:'/pe-chat',page:'pe-chat.html'},{id:'settings',name:'设置',route:'/settings',page:'settings.html',utility:true}];
   // Every launch begins on the welcome page; loaded sections retain state during the session.
   const saved={active:'home'};
   const entry={win,preview,tabs:[],active:saved.active,view:null};
@@ -30,7 +30,7 @@ function createShell({title='LuminaUI',partition,preview=false,loadTab}={}){
   function activate(id,url){const tab=entry.tabs.find(t=>t.id===id);if(!tab)return;entry.active=id;entry.view=tab.view;win.contentWebContents=tab.view.webContents;for(const t of entry.tabs)t.view.setVisible(t===tab);resize();persist();sync();if(!tab.loaded)load(tab,url);else if(url)tab.view.webContents.loadURL(url);tab.view.webContents.focus();}
   for(const section of sections){
     const view=new WebContentsView({webPreferences:{...(partition?{partition}:{}),preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true}});
-    entry.tabs.push({...section,view,loaded:false});win.contentView.addChildView(view);view.setBackgroundColor('#171717');view.setVisible(false);
+    entry.tabs.push({...section,view,loaded:false});win.contentView.addChildView(view);view.setBackgroundColor('#ffffff');view.setVisible(false);
     view.webContents.on('page-title-updated',event=>event.preventDefault());
     view.webContents.on('before-input-event',(event,input)=>{if(input.type==='keyDown'&&input.control&&sections.some((_,index)=>String(index+1)===input.key)){event.preventDefault();activate(sections[Number(input.key)-1].id);}});
   }

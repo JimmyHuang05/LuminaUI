@@ -12,6 +12,7 @@ fs.writeFileSync(path.join(output,'prompt-fields.js'), 'window.promptFieldGroups
 const fixtures = {
   '/camera-presets.json': JSON.parse(fs.readFileSync(path.join(source,'camera-presets.json'),'utf8')),
   '/api/config': {token:'desktop-ui-preview',presets:[],workflow_controls:JSON.parse(fs.readFileSync(path.join(source,'workflow_controls.json'),'utf8'))},
+  '/api/pe-chat': {sessions:[]},
   '/api/dashboard': {online:false,image_count:0,prompt_count:0,active_jobs:0,images:[],recent:[]},
   '/api/hardware': {unavailable:true},
   '/api/status': {online:false,jobs:[],queue:0,missing_inputs:[]},

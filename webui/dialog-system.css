@@ -45,10 +45,6 @@ html body :is([data-slot=alert-dialog-footer],#dialog footer,.form-actions) butt
 html body :is([data-slot=alert-dialog-action],#dialog footer .primary) { font-weight:600; }
 html body :is([data-slot=alert-dialog-footer],#dialog footer,.form-actions) button:hover { background:var(--ui-muted,#f4f4f5); }
 html body :is([data-slot=alert-dialog-footer],#dialog) button:focus-visible { outline:2px solid var(--ui-ring,#555); outline-offset:1px; }
-html body #dialog .content { padding:22px 40px 18px var(--dialog-inset); }
-html body #dialog footer { padding:0 var(--dialog-inset) 20px; }
-html body #dialog-detail:not([hidden]) { margin-top:6px; }
-#dialog :is(.eyebrow,#symbol) { display:none; }
 html body #dialog :is(#close,#dialog-check-label) { color:#606064; }
 html body :is(#metadata-dialog,#pe-dialog) { padding:0; }
 html body :is(#metadata-dialog,#pe-dialog) form { padding:var(--dialog-inset); }

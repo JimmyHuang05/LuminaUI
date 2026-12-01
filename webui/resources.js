@@ -10,6 +10,8 @@
   const results=$('prompt-images-stage');
   const detailPosition=$('detail-position');
   const detailInspector=detail.querySelector('.ld-inspector');
+  const coverFacts = window.LuminaUI.coverParameters();
+  detailInspector.append(coverFacts.element);
   const kind=row=>row.resource_type==='character'?'人物卡':'提示词';
   const element=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;};
   function layout(){
@@ -22,12 +24,12 @@
   new ResizeObserver(schedule).observe(gallery);
   function cover(row){
     const box=element('div','cover');
-    const fallback=()=>{box.replaceChildren(element('span','fallback-mark','Aa'),element('p','',row.card_summary||row.title||'提示词'));box.classList.add('fallback');box.append(element('span','resource-badge',kind(row)));schedule();};
+    const fallback=()=>{box.replaceChildren(element('span','fallback-mark','Aa'),element('p','',row.card_summary||row.title||'提示词'));box.classList.add('fallback');box.append(window.LuminaUI.badge(kind(row), 'resource-badge'));schedule();};
     if(/^[a-f0-9]{32}$/.test(row.cover_id||'')){const img=element('img');img.alt='';img.loading='lazy';img.decoding='async';img.src='/api/prompt-covers/'+row.cover_id+'/full';img.onload=()=>{img.dataset.ready="true";schedule();};img.onerror=fallback;box.append(img);}else fallback();
-    if(!box.querySelector('.resource-badge'))box.append(element('span','resource-badge',kind(row)));
+    if(!box.querySelector('.resource-badge'))box.append(window.LuminaUI.badge(kind(row), 'resource-badge'));
     return box;
   }
-  function tags(row,target,limit=Infinity){for(const tag of window.promptRatings.normalTags(row).slice(0,limit))target.append(element('span','',tag));}
+  function tags(row,target,limit=Infinity){for(const tag of window.promptRatings.normalTags(row).slice(0,limit))target.append(window.LuminaUI.badge(tag, ''));}
   function render(){
     $('new-prompt').hidden=resourceType!=='prompt';
     const query=$('search').value.trim(), rating=document.querySelector('[name="rating"]:checked').value, sort=document.querySelector('[name="sort"]:checked').value;
@@ -38,7 +40,7 @@
     gallery.replaceChildren();
     for(const row of filtered){
       const card=element('button','card');card.type='button';card.setAttribute('aria-label','查看'+kind(row)+'：'+(row.title||'未命名提示词'));
-      const info=element('div','card-info'),heading=element('div','card-heading');heading.append(element('h2','',row.title||'未命名提示词'),element('span','rating',window.promptRatings.label(row)));info.append(heading);
+      const info=element('div','card-info'),heading=element('div','card-heading');heading.append(element('h2','',row.title||'未命名提示词'),window.promptRatings.badge(row, 'rating'));info.append(heading);
       if(row.card_summary)info.append(element('p','card-summary',row.card_summary));const tagList=element('div','card-tags');tags(row,tagList,3);info.append(tagList);card.append(cover(row),info);card.onclick=()=>openDetail(row);gallery.append(card);
     }
     $('reset').hidden=!(query||rating||activeTags.size);$('empty').hidden=!!filtered.length;$('retry').hidden=true;$('empty-message').textContent=rows.length?'没有匹配的资源，试试其他关键词。':'还没有资源。';
@@ -65,9 +67,10 @@
     $('detail-text-heading').textContent=character?'人物提示词':'提示词正文';
     $('edit-prompt').hidden=character;$('copy').hidden=character;$('use').hidden=character;
     $('detail-title').textContent=row.title||'未命名'+kind(row);
+    coverFacts.show(character ? null : row.cover_id);
     $('detail-summary').textContent=row.card_summary||'';$('detail-summary').hidden=!row.card_summary;
     $('detail-tags').replaceChildren();tags(row,$('detail-tags'));
-    $('detail-rating').textContent=window.promptRatings.label(row);$('detail-rating').hidden=!$('detail-rating').textContent;
+    window.promptRatings.badge(row, 'ld-rating', $('detail-rating'));$('detail-rating').hidden=!$('detail-rating').textContent;
     $('detail-tags').parentElement.hidden=!$('detail-tags').children.length&&$('detail-rating').hidden;
     $('copy-status').textContent='';$('copy').disabled=!row.prompt;
     $('detail-type').textContent=kind(row);$('detail-prompt-id').textContent=row.id||'';

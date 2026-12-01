@@ -37,16 +37,11 @@
       const tags = document.createElement("div");
       tags.className = "prompt-card-tags";
       if (window.promptRatings.visible(row)) {
-        const ratingTag = document.createElement("span");
-        ratingTag.className =
-          "prompt-card-tag " + window.promptRatings.tagClass(row);
-        ratingTag.textContent = window.promptRatings.label(row);
+        const ratingTag = window.promptRatings.badge(row);
         tags.append(ratingTag);
       }
       for (const value of window.promptRatings.normalTags(row)) {
-        const tag = document.createElement("span");
-        tag.className = "prompt-card-tag";
-        tag.textContent = value;
+        const tag = window.LuminaUI.badge(value, "prompt-card-tag");
         tags.append(tag);
       }
       const close = document.createElement("button");

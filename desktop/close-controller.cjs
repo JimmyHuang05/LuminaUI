@@ -6,7 +6,15 @@ function createCloseController({win,app,showDialog,read,write,ensureTray,getActi
     let action=explicitExit?'exit':read().closeAction,remember=false;
     if(action==='ask'){
       restore();
-      const result=await showDialog(win,{type:'question',message:'关闭主窗口',detail:'最小化到托盘后，软件会继续运行。\n退出会关闭桌面界面，未保存的编辑会丢失；已提交的生成任务仍在后台继续。',buttons:['取消','退出软件','最小化到托盘'],cancelId:0,defaultId:2,primaryId:2,checkboxLabel:'记住我的选择，不再询问'});
+      const result=await showDialog(win,{
+        type:'question',message:'关闭主窗口',
+        detailRows:[
+          {label:'最小化到托盘',text:'保留当前编辑，软件在后台运行。'},
+          {label:'退出软件',text:'未保存的编辑会丢失。已提交的生成任务会继续运行。'}
+        ],
+        buttons:['取消','退出软件','最小化到托盘'],cancelId:0,defaultId:2,primaryId:2,
+        checkboxLabel:'记住我的选择，不再询问'
+      });
       if(result.response===0)return;
       action=result.response===2?'tray':'exit';remember=result.checkboxChecked;
     }

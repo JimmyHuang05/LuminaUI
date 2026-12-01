@@ -174,24 +174,14 @@
     e.dataTransfer.setData(mime, asset);
     e.dataTransfer.effectAllowed = "copy";
   });
-  area.addEventListener("dragover", (e) => {
-    if (mode !== "03_image_edit" || !asset || !currentImage() || editing)
-      return;
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "copy";
-    area.classList.add("asset-drop-target");
-  });
-  area.addEventListener("dragleave", (e) => {
-    if (!area.contains(e.relatedTarget))
-      area.classList.remove("asset-drop-target");
-  });
-  area.addEventListener("drop", (e) => {
-    if (mode !== "03_image_edit" || !asset || editing) return;
-    e.preventDefault();
-    const url = e.dataTransfer.getData(mime);
-    area.classList.remove("asset-drop-target");
-    if (url) compare(url);
-    asset = null;
+  window.LuminaUI.bindDropZone(area, {
+    activeClass: "asset-drop-target",
+    accepts: data => data.types.includes(mime) && !!asset && mode === "03_image_edit" && !editing && !!currentImage(),
+    receive(data) {
+      const url = data.getData(mime);
+      asset = null;
+      if (url) compare(url);
+    },
   });
   document.addEventListener("dragend", () => {
     asset = null;

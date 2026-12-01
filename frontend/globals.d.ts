@@ -1,5 +1,11 @@
 interface Window {
   LuminaUI: {
+    coverParameters: typeof import("./components/cover-parameters").coverParameters;
+    assetDisplayName: typeof import("./components/asset-display").assetDisplayName;
+    createReuseIcon: typeof import("./components/asset-display").createReuseIcon;
+    mountSearchField: typeof import("./components/search-field").mountSearchField;
+    badge: typeof import("./components/ui/badge").badge;
+    bindDisclosureMenus: typeof import("./components/disclosure-menus").bindDisclosureMenus;
     bindDropZone: typeof import("./components/drop-zone").bindDropZone;
     imageGallery: typeof import("./components/image-gallery").imageGallery;
     editModelInfo: typeof import("./components/model-info").editModelInfo;

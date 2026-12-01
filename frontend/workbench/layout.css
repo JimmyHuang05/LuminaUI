@@ -511,19 +511,6 @@ details[open] summary {
   font-size: 30px;
   background: var(--day-surface, #252525);
 }
-.statusline {
-  font-size: 11px;
-  color: var(--day-secondary, #999);
-  padding-top: 10px;
-  min-height: 25px;
-  overflow-wrap: anywhere;
-}
-progress {
-  width: 100%;
-  height: 4px;
-  accent-color: var(--accent);
-  margin-top: 7px;
-}
 #editor-tools {
   padding: 2px 0 12px;
   font-size: 11px;
@@ -1388,24 +1375,39 @@ select {
 .empty .help {
   color: var(--day-secondary, #777);
 }
-.statusline {
+#progress {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
-  max-width: calc(100% - 240px);
-  padding: 0;
-  font-size: 10px;
-  color: var(--day-secondary, #8a8a8a);
-  min-height: 0;
-  line-height: 1.5;
-}
-progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
+  inset: auto 0 0;
+  z-index: 1;
+  appearance: none;
+  width: 100%;
   height: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #e4e4e7;
+  pointer-events: none;
+}
+#progress::-webkit-progress-bar {
+  background: transparent;
+}
+#progress::-webkit-progress-value {
+  background: #858589;
+}
+#progress:indeterminate {
+  background: linear-gradient(#858589, #858589) left center / 25% 100% no-repeat #e4e4e7;
+  animation: canvas-progress-sweep 1.5s ease-in-out infinite alternate;
+}
+@keyframes canvas-progress-sweep {
+  to { background-position: right center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #progress:indeterminate {
+    animation: none;
+    background-position: center;
+  }
 }
 .result-actions {
   position: absolute;
@@ -1809,10 +1811,6 @@ progress {
   .run-toolbar {
     right: 7px;
     top: 6px;
-  }
-  .statusline {
-    max-width: calc(100% - 170px);
-    font-size: 9px;
   }
   .view-toolbar {
     gap: 0;
